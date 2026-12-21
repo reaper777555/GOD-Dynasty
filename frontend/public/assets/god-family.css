@@ -1,0 +1,196 @@
+/* Shared final overrides for the independently deployed GOD shells. */
+:root {
+  --family-ink:#f7f5f6; --family-hint:#b9becb; --family-line:#30333f;
+  --family-paper:#14161e; --family-accent:#bc3152; --family-focus:#ff97ab;
+}
+html[data-god-refresh] :is(.public-shell,.app-shell,.gm-shell) :focus-visible {
+  outline: 2px solid var(--family-focus) !important;
+  outline-offset: 3px;
+}
+html[data-god-refresh] :is(.public-shell,.app-shell) :is(a,button,input,select,summary,textarea) {
+  scroll-margin-block: 112px 76px;
+}
+html[data-god-refresh] .public-header .public-nav__links {
+  display:flex; min-width:0; flex-wrap:nowrap; align-items:center;
+}
+html[data-god-refresh] .public-header .ghud-drop-menu {
+  width:min(292px,calc(100vw - 32px)); max-height:calc(100dvh - 80px);
+  overflow-y:auto; overflow-wrap:anywhere;
+}
+html[data-god-refresh] .public-header .ghud-drop-menu [role=alert] {
+  color:#ffbbc9; margin:.4rem; font-size:.85rem; line-height:1.45;
+}
+html[data-god-refresh] .public-header .ghud-drop-item { min-height:40px }
+html[data-god-refresh] .public-shell .public-header :is(.ghud-profile[hidden],a.public-nav__action.ghud-hidden-action) {
+  display:none !important;
+}
+html[data-god-refresh] .public-shell #main-content .join-page {
+  max-width:1120px; padding-block:clamp(14px,2.6vw,32px) 30px;
+}
+html[data-god-refresh] #main-content .join-page .join-page__banner {
+  display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center;
+  min-height:0; gap:16px; padding:20px 24px;
+  background:linear-gradient(105deg,#161821 40%,#22161f 98%); border:1px solid var(--family-line);
+}
+html[data-god-refresh] #main-content .join-page .join-page__intro {
+  display:contents;
+}
+html[data-god-refresh] #main-content .join-page .join-page__intro h1 {
+  margin:0; font-size:clamp(1.45rem,2.5vw,2rem); line-height:1.16; letter-spacing:-.035em;
+}
+html[data-god-refresh] #main-content .join-page .join-page__intro p {
+  margin:0; font-size:.94rem; line-height:1.45; color:var(--family-hint);
+}
+html[data-god-refresh] #main-content .join-page .join-page__seal {
+  display:block; position:static; width:clamp(100px,12vw,136px); height:auto;
+  grid-column:2; grid-row:1/4; border-radius:50%; margin-inline:16px; object-fit:cover;
+}
+html[data-god-refresh] #main-content .join-page .join-page__actions {
+  margin:0; display:flex; gap:8px; flex-wrap:wrap;
+}
+html[data-god-refresh] #main-content .join-page .join-page__actions a { margin:0; min-height:42px }
+html[data-god-refresh] #main-content .join-page :is(.join-page__guide section,.join-page__share) {
+  padding:18px; background:var(--family-paper); border:1px solid var(--family-line); border-radius:12px;
+}
+html[data-god-refresh] #main-content .join-page .join-page__guide [aria-labelledby=application-status] {
+  border-top:2px solid var(--family-accent);
+}
+html[data-god-refresh] #main-content .join-page .join-page__guide :is(p,li) {
+  font-size:.92rem; line-height:1.52; overflow-wrap:anywhere;
+}
+html[data-god-refresh] #main-content .join-page .join-page__guide li {
+  display:block; position:relative; padding:10px 10px 10px 42px; color:var(--family-hint);
+}
+html[data-god-refresh] #main-content .join-page .join-page__guide li strong { color:var(--family-ink) }
+html[data-god-refresh] #main-content .join-page .join-page__guide li input[type=checkbox] {
+  position:absolute; left:9px; top:10px; margin:0; width:23px; height:23px; accent-color:var(--family-accent);
+}
+html[data-god-refresh] #main-content .join-page .join-page__guide .join-page__application-status {
+  display:inline-block; margin:0 6px 6px 0; color:#ffafc1;
+}
+html[data-god-refresh] #main-content .join-page .join-page__share-status:empty { display:none }
+html[data-god-refresh] .app-shell :is(.staff-overview__group,.admin-detail,.dashboard-overview,.member-overview,.page-title) {
+  min-width:0; overflow-wrap:anywhere;
+}
+html[data-god-refresh] .app-shell :is(.admin-detail,.staff-overview__group,.dashboard-overview) :is(h2,h3) {
+  line-height:1.25; letter-spacing:-.018em; text-wrap:balance;
+}
+html[data-god-refresh] .app-shell #return-checks :is(button,textarea,input,summary,.family-open) {
+  min-height:40px; max-width:100%; font:inherit; border-radius:8px; color:var(--family-ink);
+}
+html[data-god-refresh] .app-shell #return-checks :is(button,input,textarea,.family-open) {
+  border:1px solid #444954; padding:8px 11px; background:#20232d; margin-block:4px;
+}
+html[data-god-refresh] .app-shell #return-checks :is(button,.family-open):hover { border-color:var(--family-focus) }
+html[data-god-refresh] .app-shell #return-checks :is(input,textarea) { display:block; width:100% }
+html[data-god-refresh] .app-shell #return-checks details > div > label { display:block; margin-bottom:6px }
+html[data-god-refresh] .app-shell #return-checks button:has(+ button) { margin-inline-end:8px }
+html[data-god-refresh] .app-shell #return-checks button:disabled { opacity:.6 }
+html[data-god-refresh] .app-shell #return-checks summary { cursor:pointer; padding-block:10px }
+html[data-god-refresh] .app-shell #return-checks .family-open {
+  display:inline-flex; align-items:center; text-decoration:none; background:#82263e; margin-right:6px;
+}
+html[data-god-refresh] .app-shell #return-checks p { color:var(--family-hint); margin-block:6px; line-height:1.48 }
+html[data-god-refresh] .app-shell #return-checks [role=alert] { color:#ffafbb }
+html[data-god-refresh] .app-shell .family-fast-review {
+  padding:9px 12px; margin:0 0 10px; flex-basis:100%; font-size:.87rem; color:var(--family-hint);
+  line-height:1.42; border-left:3px solid var(--family-accent); background:var(--family-paper);
+}
+@media(max-width:1060px) {
+  html[data-god-refresh] .public-shell .public-header {
+    display:grid; grid-template-columns:minmax(0,1fr) auto auto; grid-template-rows:auto auto;
+    padding:6px 12px; gap:4px 8px; width:100%; max-width:100%; box-sizing:border-box;
+  }
+  html[data-god-refresh] .public-shell .public-header .public-nav { display:contents }
+  html[data-god-refresh] .public-shell .public-header .public-wordmark { grid-area:1/1; justify-self:start }
+  html[data-god-refresh] .public-shell .public-header .gd-launch { grid-area:1/2; min-height:38px }
+  html[data-god-refresh] .public-shell .public-header :is(.ghud-profile,.public-nav__action) {
+    grid-area:1/3; justify-self:end; min-width:0; max-width:100%;
+  }
+  html[data-god-refresh] .public-shell .public-header .public-nav__links {
+    grid-area:2/1/3/-1; justify-content:space-evenly; width:100%; gap:2px;
+    flex-flow:row nowrap; overflow-x:auto; scrollbar-width:none;
+  }
+  html[data-god-refresh] .public-shell .public-header .public-nav__links a {
+    min-width:0; flex:1 0 auto; white-space:nowrap; padding:6px 4px;
+    font-size:clamp(.7rem,3.15vw,.88rem); min-height:38px; justify-content:center;
+  }
+  html[data-god-refresh] .public-shell .public-header .public-nav__links a:focus-visible { outline-offset:-2px }
+  html[data-god-refresh] .public-shell.public-shell--landing #main-content {
+    grid-template-columns:minmax(0,1fr); width:calc(100% - 24px); padding-top:12px;
+  }
+  html[data-god-refresh] .public-shell--landing #main-content > * {
+    min-width:0; max-width:100%; grid-column:1/-1; box-sizing:border-box;
+  }
+  html[data-god-refresh] .public-shell--landing #main-content .family-home {
+    grid-template-columns:minmax(0,1fr);
+  }
+  html[data-god-refresh] #main-content .family-home .family-home__panel { min-width:0; width:100%; box-sizing:border-box }
+}
+@media(max-width:680px) {
+  html[data-god-refresh] .public-shell .public-header .public-nav__links :is(svg,img),
+  html[data-god-refresh] .public-shell .public-header :is(.ghud-profile-meta,.ghud-caret) { display:none }
+  html[data-god-refresh] .public-shell .public-header .ghud-profile-trigger { min-width:40px; min-height:40px; padding:4px }
+  html[data-god-refresh] .public-shell .public-header .public-nav__links a { padding-inline:2px }
+  html[data-god-refresh] #main-content .join-page .join-page__banner { padding:14px; gap:10px 6px }
+  html[data-god-refresh] #main-content .join-page .join-page__seal { width:56px; grid-row:1; margin:0 }
+  html[data-god-refresh] #main-content .join-page .join-page__intro :is(p,.join-page__actions,.join-page__invite) { grid-column:1/-1 }
+  html[data-god-refresh] #main-content .join-page .join-page__invite .button { min-height:44px; width:100% }
+  html[data-god-refresh] #main-content .join-page .join-page__actions a { flex:1 0 100%; padding-inline:5px }
+  html[data-god-refresh] #main-content .join-page :is(.join-page__guide section,.join-page__share) { padding:14px }
+  html[data-god-refresh] .app-shell :is(.app-content,#app-content) :is(input:not([type=checkbox],[type=radio]),textarea,select) { font-size:16px }
+  html[data-god-refresh] .app-shell :is(.app-nav__link,.admin-detail .button,.staff-overview__group .button) { min-height:42px }
+  html[data-god-refresh] .public-shell--landing #main-content .landing-intro__actions a.button { padding-inline:8px; min-height:44px; font-size:.82rem }
+  html[data-god-refresh] .public-shell--landing #main-content .landing-intro__actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) }
+  html[data-god-refresh] .public-shell--landing #main-content .landing-intro__actions a.button:last-child:nth-child(odd) { grid-column:1 / -1 }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .join-page__seal { transition:transform 320ms cubic-bezier(.2,.65,.3,1) }
+  .join-page__banner:is(:hover,:focus-within) .join-page__seal { transform:perspective(550px) rotateY(-12deg) rotateX(5deg) }
+}
+@media(prefers-reduced-motion:reduce) {
+  :is(.app-shell,.public-shell,.gm-shell) *, :is(.app-shell,.public-shell,.gm-shell) *::before, :is(.app-shell,.public-shell,.gm-shell) *::after {
+    animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; scroll-behavior:auto!important;
+  }
+}
+html[data-god-refresh] #main-content .join-page .join-page__intro p { max-width:none; width:auto }
+html[data-god-refresh] #main-content .join-page:has([aria-labelledby="application-status"] > :is(a.button:not([href^="/oauth/"]),.join-page__retry)) .join-page__actions { display:none }
+html[data-god-refresh] #main-content .join-page:has([aria-labelledby="application-status"] > a.button:not([href^="/oauth/"])) .join-page__seal {
+  width:84px; grid-row:1/3;
+}
+html[data-god-refresh] #main-content .join-page .join-page__guide section > a.button--primary {
+  background:var(--family-accent); color:white; min-height:44px; border-color:#e05273;
+}
+html[data-god-refresh] .app-shell #return-checks { padding:12px; margin-block:0 18px }
+html[data-god-refresh] .app-shell #return-checks li { padding-inline:10px }
+html[data-god-refresh] .app-shell #return-checks li details { padding:0 12px 8px }
+html[data-god-refresh] .app-shell #return-checks li details > summary { padding-inline:0 }
+html[data-god-refresh] .app-shell #return-checks details > p { padding:0; margin:4px 0 8px }
+@media (max-width:680px) {
+  html[data-god-refresh] #main-content .join-page:has([aria-labelledby="application-status"] > a.button:not([href^="/oauth/"])) .join-page__seal { grid-row:1; width:52px }
+  html[data-god-refresh]:root .app-shell .dashboard-overview .metric-grid {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px;
+  }
+  html[data-god-refresh]:root .app-shell .dashboard-overview .metric-grid .metric {
+    min-width:0; padding:10px; height:auto; align-content:start;
+  }
+  html[data-god-refresh] .app-shell :is(.gn-categories,.gn-devices-list) { grid-template-columns:minmax(0,1fr) }
+}
+@media(max-width:1060px) {
+  html[data-god-refresh] .public-shell .public-header.has-join-action { grid-template-columns:minmax(0,1fr) auto auto auto; gap:4px }
+  html[data-god-refresh] .public-shell .public-header.has-join-action .ghud-profile { grid-area:1/4 }
+  html[data-god-refresh] .public-shell .public-header.has-join-action .public-nav__action { padding-inline:8px; font-size:12px }
+}
+@media(max-width:390px) {
+  html[data-god-refresh] .app-shell #return-checks details > div { padding:0 }
+  html[data-god-refresh] .app-shell #return-checks textarea { height:4.5em }
+  html[data-god-refresh] .public-shell .public-header.has-join-action .public-nav__action svg { display:none }
+}
+@media(min-width:1061px) {
+  html[data-god-refresh] .public-shell .public-header.has-join-action {
+    grid-template-columns:minmax(0,1fr) auto auto auto auto;
+    gap:clamp(8px,1vw,18px);
+  }
+  html[data-god-refresh] .public-shell .public-header.has-join-action .public-nav__action { grid-area:1/4 }
+  html[data-god-refresh] .public-shell .public-header.has-join-action .ghud-profile { grid-area:1/5 }
+}

@@ -1,0 +1,108 @@
+/* GOD member dashboard only. The custom section order still works without the side column. */
+html:root #root .app-shell #app-content .dashboard-overview {
+  --overview-gap: clamp(10px, 1vw, 16px);
+  --overview-pad: clamp(12px, 1.15vw, 20px);
+  --overview-line: #2b303c;
+  --overview-panel: linear-gradient(119deg, #191c25, #141720 78%);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--overview-gap);
+  min-width: 0;
+  & :is(.dashboard-side, .dashboard-grid, .panel, .dashboard-shortcut-block, .member-bonus-goal) {
+    min-width: 0;
+    margin: 0;
+  }
+  & .dashboard-grid, & .dashboard-side {
+    display: grid;
+    align-items: start;
+    align-content: start;
+    gap: var(--overview-gap);
+    grid-template-columns: minmax(0, 1fr);
+  }
+  & .dashboard-side { container: overview-side / inline-size; }
+  & .panel, & .metric-grid .metric {
+    padding: var(--overview-pad);
+    border: 1px solid var(--overview-line);
+    border-radius: 15px;
+    background: var(--overview-panel);
+    box-shadow: 0 3px 16px #05060b14;
+    overflow-wrap: anywhere;
+  }
+  & .panel h2 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    color: #f3f5fc;
+    font: 730 clamp(16px, 1.2vw, 20px)/1.25 var(--gd-font, sans-serif);
+    letter-spacing: -.03em;
+  }
+  & .panel h2::before {
+    content: "";
+    width: 4px;
+    height: 15px;
+    background: #f43e62;
+    transform: skew(-12deg);
+    border-radius: 1px;
+  }
+  & .panel__header { margin: 0 0 6px; flex-wrap: wrap; gap: 4px 10px; }
+  & .arrow-link, & .dashboard-shortcuts a > svg:first-child { color: #ff99ad; }
+  & .dashboard-shortcuts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--overview-gap); }
+  & .dashboard-shortcuts a {
+    grid-column: auto;
+    min-height: 46px;
+    border: 1px solid var(--overview-line);
+    border-radius: 11px;
+    background: var(--overview-panel);
+  }
+  & .dashboard-shortcuts a:only-child { grid-column: 1 / -1; }
+  & .dashboard-shortcuts a:is(:hover, :focus-visible) { background: #28202c; border-color: #834357; }
+  & .member-next-gathering:not(:has(.member-next-gathering__cards, [role])) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+  }
+  & .member-next-gathering__card:only-child { border: 0; padding: 0; background: none; }
+  & .dashboard-grid .panel:has(.dashboard-activity-totals) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  & .dashboard-grid .activity-spark {
+    display: grid;
+    grid-area: auto;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 2px;
+    align-items: end;
+    margin: 0;
+    padding: 10px 0 0;
+    border: 0;
+    border-top: 1px solid var(--overview-line);
+    font-variant-numeric: tabular-nums;
+  }
+  & .activity-spark > div { min-width: 0; grid-template-rows: 58px auto auto; gap: 4px; }
+  & .activity-spark .activity-spark__bar { height: 58px; width: min(56%, 30px); background: #ffffff09; }
+  & .activity-spark .activity-spark__bar i { height: var(--value); min-height: 0; }
+  & .activity-spark time { font-size: clamp(10px, 1vw, 13px); color: #a5afc1; white-space: nowrap; }
+  & .raffle-mini { display: flex; align-items: flex-start; flex-flow: column; gap: 8px; }
+  & .raffle-mini strong { font-size: 1rem; }
+  & .tradehelper-download[data-gp-open] {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 6px;
+    & .gp-install-info { grid-area: 1 / 2 / 3; min-height: 40px; }
+    & > a[download] { grid-area: auto / 1 / auto / -1; width: 100%; min-height: 42px; margin-top: 6px; }
+  }
+  @media (min-width: 1100px) {
+    & .dashboard-grid:not(.dashboard-grid--single) {
+      grid-template-columns: minmax(0, 1.73fr) minmax(280px, 1fr);
+    }
+  }
+  @media (max-width: 620px) {
+    & .dashboard-shortcuts { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    & .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    & .metric-grid .metric { padding: 10px; }
+    & .activity-spark strong { font-size: .75rem; }
+    & .dashboard-activity-totals { flex-wrap: wrap; }
+  }
+}

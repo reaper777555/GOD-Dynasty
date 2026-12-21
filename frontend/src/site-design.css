@@ -1,0 +1,154 @@
+:root, [data-god-accent="burgundy"] {
+  --god-action: #9f2030;
+  --god-action-hover: #9b374c;
+  --god-focus: #f1a6ad;
+  --god-accent-border: #8f5061;
+  --god-accent-surface: #3a2027;
+  --god-hero-edge: #653744;
+  --god-hero-tint: #261619;
+}
+
+:root {
+  --god-panel: #1b181c;
+  --god-line: #40383e;
+  --god-text: #f9eeec;
+  --god-muted: #c5b8be;
+  --god-control-radius: 7px;
+  --god-panel-radius: 11px;
+  --god-control-motion: 160ms ease;
+}
+
+[data-god-accent="gold"] {
+  --god-action: #835018;
+  --god-action-hover: #784f20;
+  --god-focus: #f1ca8a;
+  --god-accent-border: #8d6633;
+  --god-accent-surface: #3b2e1f;
+  --god-hero-edge: #70532e;
+  --god-hero-tint: #281e13;
+}
+
+[data-god-accent="blue"] {
+  --god-action: #2d5388;
+  --god-action-hover: #365985;
+  --god-focus: #a8ccff;
+  --god-accent-border: #546f9d;
+  --god-accent-surface: #24334a;
+  --god-hero-edge: #455e85;
+  --god-hero-tint: #162538;
+}
+
+.button {
+  border-radius: var(--god-control-radius);
+  transition: background-color var(--god-control-motion), border-color var(--god-control-motion), color var(--god-control-motion);
+}
+
+.button:hover:not(:disabled) {
+  transform: none;
+}
+
+.button--secondary {
+  color: var(--god-text);
+  border-color: var(--god-line);
+  background-color: var(--god-panel);
+}
+
+.button--secondary:hover:not(:disabled), .button--secondary:focus-visible {
+  border-color: var(--god-accent-border);
+  background-color: var(--god-accent-surface);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--god-focus);
+  outline-offset: 3px;
+}
+
+.brand img {
+  object-fit: contain;
+}
+
+.public-shell .public-wordmark {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.public-shell .public-wordmark img {
+  width: 35px;
+  height: 35px;
+}
+
+.public-shell .public-wordmark > span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .35em;
+}
+
+.public-shell .public-wordmark small {
+  margin: 0;
+  font-size: .82rem;
+}
+
+.public-shell .public-nav__action {
+  background: var(--god-action);
+  border-color: var(--god-action);
+  color: #fff;
+}
+
+.public-shell .public-nav__action:hover {
+  background: var(--god-action-hover);
+  border-color: var(--god-action-hover);
+}
+
+.auth-gate, .route-error {
+  border: 1px solid var(--god-accent-border);
+  border-radius: .65rem;
+}
+
+.auth-gate h1, .route-error h1 {
+  font-family: var(--display);
+  font-size: clamp(1.8rem, 3.6vw, 2.4rem);
+  font-weight: 500;
+}
+
+@media (max-width: 620px) {
+  .public-shell .public-header {
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .35rem .65rem;
+  }
+
+  .public-shell .public-nav {
+    flex: 1 1 11rem;
+    flex-wrap: wrap;
+    gap: .25rem .55rem;
+  }
+
+  .public-shell .public-nav__links {
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  .public-shell .public-nav__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .public-shell .public-nav__action {
+    min-height: 2.75rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .public-shell .public-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .25rem .65rem;
+  }
+
+  .public-shell .public-nav {
+    justify-content: space-between;
+    min-width: 0;
+  }
+}

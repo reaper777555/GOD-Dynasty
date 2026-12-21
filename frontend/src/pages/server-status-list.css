@@ -1,0 +1,59 @@
+/* GOD / server monitor — hierarchy follows the data, not the decoration. */
+.game-monitor{margin-top:12px;border:1px solid #45323d;border-radius:14px;overflow:hidden;background:#171417;color:#f5edef}
+.game-monitor__head{display:flex;align-items:center;gap:14px;min-height:53px;padding:10px clamp(13px,2.4vw,26px);border-bottom:1px solid #3d3039}
+.game-monitor__head h2{font:750 .94rem/1.2 "Segoe UI",sans-serif;margin:0;letter-spacing:.005em}
+.game-monitor__head time,.game-monitor__total span{color:#c0afb8;font-size:.76rem}
+.game-monitor__head .server-status__list-link{margin:0 0 0 auto;padding:5px 0;font-size:.8rem;color:#efb5ca;text-decoration:underline;text-underline-offset:3px}
+.game-monitor__body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.game-monitor__phoenix{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px clamp(13px,2.4vw,26px);background:linear-gradient(118deg,#321b27,#221921);border-left:3px solid #ab4664}
+.game-monitor__eyebrow{display:block;color:#e4aabe;font-size:.7rem;font-weight:720;letter-spacing:.11em;text-transform:uppercase}
+.game-monitor__phoenix strong{display:block;font:820 clamp(1.65rem,4vw,2.55rem)/1 "Segoe UI",sans-serif;letter-spacing:-.055em;margin:5px 0 8px}
+.game-monitor__phoenix dl{display:grid;grid-template-columns:repeat(2,minmax(54px,1fr));gap:12px clamp(10px,2.2vw,25px);margin:0}
+.game-monitor__phoenix dt{color:#d8c9ce;font-size:.72rem;white-space:nowrap}
+.game-monitor__phoenix dd{margin:0;font-size:clamp(1.1rem,2.5vw,1.75rem);font-weight:770;font-variant-numeric:tabular-nums}
+.game-monitor__projects{padding:4px clamp(13px,2.4vw,23px)}
+.game-monitor__project{display:grid;grid-template-columns:90px minmax(0,1fr);align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid #342b32}
+.game-monitor__project strong{display:block;font-size:.87rem;overflow-wrap:anywhere}
+.game-project-logo{display:block;object-fit:contain;object-position:center;width:80px;height:23px;flex:none}
+.game-monitor__project small{display:block;color:#c0afb8;font-size:.72rem}
+.game-monitor__total{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:3px 10px;padding:7px 0;color:#d3c3cb;font-size:.77rem}
+.game-monitor__notice{background:#342318;color:#f0cbaa;font-size:.84rem;margin:0;padding:10px clamp(13px,2.4vw,26px)}
+.game-status-flag{display:inline-flex;align-items:center;gap:6px;color:#d1c6cc;font-size:.77rem;white-space:nowrap}
+.game-status-flag i{width:7px;height:7px;border-radius:50%;background:#9d9097;flex:none}
+.game-status-flag[data-state=online] i{background:#75d7a3}
+.game-status-flag:is([data-state=maintenance],[data-state=degraded]) i{background:#f1bc7b}
+.game-status-flag[data-state=offline] i{background:#e57f98}
+.game-server-list{scroll-margin-top:92px}
+.game-server-list__header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+.game-server-list__header h2{margin:0;font:800 clamp(1.25rem,3vw,1.8rem)/1.2 "Segoe UI",sans-serif}
+.game-server-list__header p{margin:5px 0 0;color:#c5b4bd;font-size:.84rem}
+.game-server-list__filter{flex-wrap:wrap}
+.game-server-list__warning{color:#f0cbaa;margin:0 0 12px}
+.game-server-list__project{margin-top:21px}
+.game-server-list__project h3{display:flex;align-items:center;gap:10px;margin:0 0 11px;font-size:.95rem}
+.game-server-list__project h3 span{color:#c5b4bd;font-size:.76rem}
+.game-server-list__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,224px),1fr));gap:8px;margin:0;padding:0;list-style:none}
+.game-server-card{min-width:0;display:grid;gap:8px;padding:13px 14px;border:1px solid #3a3038;border-radius:9px;background:#191619}
+.game-server-card__identity,.game-server-card__metrics{display:flex;align-items:center;gap:8px}
+.game-server-card__identity{min-height:44px}
+.game-server-card__identity strong{min-width:0;overflow-wrap:anywhere;line-height:1.25}
+.game-server-card__logo{display:block;flex:0 0 44px;width:44px;height:44px;object-fit:contain;padding:4px;border:1px solid #ffffff20;border-radius:7px;background:#101010}
+.game-server-card__logo[src^="/server-logos/"]{padding:9px;background:#181818}
+.game-server-card__id{padding:2px 6px;border-radius:4px;background:#2a2229;color:#e2cbd7;font:700 .72rem "Segoe UI",sans-serif}
+.game-server-card__metrics{flex-wrap:wrap;justify-content:space-between;font-size:.8rem}
+.game-server-card__count,.game-server-card__queue{font-variant-numeric:tabular-nums}
+.game-server-card__queue{color:#c8b4bf}
+@media(max-width:680px){
+ .game-monitor__body{grid-template-columns:1fr}
+ .game-monitor__head{flex-wrap:wrap;gap:3px 8px}
+ .game-monitor__head time{order:3;width:100%}
+ .game-monitor__projects{padding:2px 13px}
+}
+@media(max-width:500px){
+ .game-server-list__grid{grid-template-columns:1fr;gap:5px}
+ .game-server-card{grid-template-columns:minmax(0,1fr) auto;gap:4px 6px;padding:8px 9px}
+ .game-server-card__metrics{justify-content:flex-end}
+ .game-server-card__queue{grid-column:2;text-align:right;font-size:.7rem}
+ .game-server-card .game-status-flag{font-size:.68rem}
+ .game-server-list__filter button{min-width:0;padding-inline:8px;font-size:.78rem}
+}

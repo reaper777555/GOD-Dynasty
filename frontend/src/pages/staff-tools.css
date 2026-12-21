@@ -1,0 +1,162 @@
+.staff-news .admin-master-detail--news {
+  grid-template-columns: minmax(235px, .75fr) minmax(0, 1.6fr);
+  gap: 16px;
+  align-items: start;
+  min-height: 0;
+}
+
+.staff-news .admin-list {
+  max-height: clamp(260px, 66vh, 600px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.staff-news__mobile-picker { display: none; }
+
+.staff-news .admin-list__item {
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 4px 8px;
+  padding: 10px 12px;
+  border-left-width: 3px;
+  border-bottom-width: 1px;
+}
+
+.staff-news .admin-list__item strong {
+  overflow-wrap: anywhere;
+  white-space: normal;
+  font-size: .9rem;
+  line-height: 1.35;
+}
+
+.staff-news .admin-list__item time {
+  grid-column: 1 / -1;
+  color: var(--bone-muted);
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.staff-news .admin-detail { padding: clamp(14px, 2vw, 22px); }
+
+.staff-news .admin-detail .news-editor-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.staff-news .news-editor-heading h2 {
+  margin: 0;
+  font-family: inherit;
+  font-size: 1.1rem;
+  font-weight: 650;
+}
+
+.staff-news .news-editor { gap: 12px; }
+.staff-news .news-editor__identity { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 12px; }
+.staff-news .news-editor textarea { min-height: 80px; }
+
+.application-queue-tools {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) auto;
+  gap: 8px;
+}
+
+.staff-applications .application-queue-tools input { min-height: 36px; padding-block: 6px; }
+
+.staff-orders__filters {
+  display: grid;
+  grid-template-columns: minmax(130px, .4fr) minmax(0, 1fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.staff-orders .order-admin-list { gap: 10px; }
+.staff-orders .order-admin-list article { min-width: 0; padding: clamp(14px, 2vw, 22px); }
+.staff-orders .order-admin-list__main { align-items: start; gap: 10px 20px; }
+.staff-orders .order-admin-list__main > div { min-width: 0; }
+.staff-orders .order-admin-list h2 { margin: 0 0 4px; font-family: inherit; font-size: 1.1rem; font-weight: 650; overflow-wrap: anywhere; }
+.staff-orders .order-admin-list p { overflow-wrap: anywhere; }
+.staff-orders .order-admin-list__actions { margin-top: 12px; padding-top: 12px; border-top-width: 1px; }
+.staff-order__status { display: grid; justify-items: end; gap: 5px; }
+.staff-order__status strong { font-size: 1rem; font-variant-numeric: tabular-nums; }
+
+.staff-raffle__layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.25fr); align-items: start; gap: 14px; max-width: 60rem; }
+.staff-raffle__layout .panel { padding: clamp(14px, 2vw, 22px); }
+.staff-raffle__layout .panel h2 { margin-bottom: 14px; font-family: inherit; font-size: 1.15rem; font-weight: 650; }
+.staff-raffle__summary dl { margin: 0; display: grid; }
+.staff-raffle__summary dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 8px; padding-block: 9px; border-top: 1px solid #373330; }
+.staff-raffle__summary dt, .staff-raffle__form small { color: var(--bone-muted); }
+.staff-raffle__summary dd { margin: 0; overflow-wrap: anywhere; text-align: right; }
+.staff-raffle__form .stack-form { gap: 12px; }
+.staff-raffle__form textarea { min-height: 64px; }
+
+.staff-settings { max-width: 64rem; }
+.staff-settings-board { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
+.staff-settings-board--split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+.staff-settings .staff-settings-section { min-width: 0; padding: clamp(14px, 2vw, 22px); background: var(--surface); }
+.staff-settings .staff-settings-section + .staff-settings-section { margin-top: 0; }
+.staff-settings .settings-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 10px; }
+.staff-settings .settings-card {
+  grid-template-columns: 32px minmax(0, 1fr) 16px;
+  gap: 10px;
+  min-height: 66px;
+  padding: 10px 12px;
+}
+.staff-settings .settings-card__icon { width: 32px; height: 32px; }
+.staff-settings .settings-card__icon svg { width: 18px; height: 18px; }
+.staff-settings .settings-card__copy { overflow-wrap: anywhere; }
+.staff-settings .settings-status { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.staff-settings .settings-status > div { grid-template-columns: minmax(0, 1fr) auto; align-items: center; min-width: 0; padding: 10px 0; border-top: 1px solid #373330; }
+.staff-settings .settings-status dd { justify-self: end; }
+.staff-settings .settings-status .status-mark { white-space: normal; }
+
+@media (max-width: 900px) {
+  .staff-news .admin-master-detail--news { grid-template-columns: minmax(0, 1fr); }
+  .staff-news .admin-list { display: none; }
+  .staff-news .staff-news__mobile-picker {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+}
+
+@media (max-width: 700px) {
+  .staff-settings-board--split, .staff-raffle__layout { grid-template-columns: minmax(0, 1fr); }
+  .staff-orders .order-admin-list__actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .staff-orders .order-admin-list__actions label { grid-column: 1 / -1; }
+}
+
+@media (max-width: 520px) {
+  .staff-applications .page-title__actions { width: 100%; }
+  .application-queue-tools { width: 100%; grid-template-columns: minmax(0, 1fr) auto; }
+  .application-queue-tools input { min-width: 0; }
+  .staff-news .news-editor__identity { grid-template-columns: minmax(0, 1fr); }
+  .staff-news .news-editor-heading { flex-wrap: wrap; }
+  .staff-orders__filters { grid-template-columns: minmax(0, 1fr); }
+  .staff-orders .order-admin-list__main { flex-direction: column; }
+  .staff-order__status { justify-items: start; }
+}
+.audit-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.audit-filters .search-input {
+  width: min(17rem, 100%);
+}
+
+.audit-source {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+}
+
+.staff-audit .audit-detail pre {
+  margin: 4px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

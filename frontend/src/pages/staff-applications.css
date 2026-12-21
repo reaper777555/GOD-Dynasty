@@ -1,0 +1,398 @@
+.app-content:has(> .staff-applications) {
+  padding-top: clamp(20px, 2.2vw, 32px);
+}
+
+.staff-applications .page-title {
+  min-height: 0;
+  margin-bottom: 18px;
+  align-items: center;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.staff-applications .page-title h1 {
+  margin: 0;
+  font-size: clamp(1.9rem, 3vw, 2.55rem);
+  line-height: 1.1;
+}
+
+.staff-applications .page-title__actions {
+  width: auto;
+  max-width: 100%;
+}
+
+.staff-applications .page-title__actions select {
+  min-height: 36px;
+  padding-block: 6px;
+}
+
+.application-queue-heading {
+  margin-bottom: 12px;
+}
+
+.staff-applications .application-queue-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem .9rem;
+  padding: .55rem;
+  border: 1px solid var(--god-line);
+  border-radius: var(--god-panel-radius);
+  background: var(--god-panel);
+}
+
+.application-queue-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem;
+}
+
+.application-queue-tabs button {
+  min-height: 44px;
+  padding: .45rem .68rem;
+  color: var(--god-muted);
+  border: 1px solid transparent;
+  border-radius: var(--god-control-radius);
+  background: transparent;
+  font-size: .83rem;
+  font-weight: 700;
+}
+
+.application-queue-tabs button:hover,
+.application-queue-tabs button[aria-pressed="true"] {
+  color: var(--god-text);
+  border-color: var(--god-accent-border);
+  background: var(--god-accent-surface);
+}
+
+.application-queue-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(9rem, .62fr);
+  gap: .4rem;
+  flex: 1 1 20rem;
+  max-width: 33rem;
+}
+
+.application-queue-search {
+  position: relative;
+  min-width: 0;
+}
+
+.application-queue-search svg {
+  position: absolute;
+  top: calc(50% - 9px);
+  left: .65rem;
+  color: var(--god-muted);
+  pointer-events: none;
+}
+
+.staff-applications .application-queue-search input {
+  width: 100%;
+  min-width: 0;
+  padding-inline-start: 2.1rem;
+}
+
+.staff-applications .application-queue-tools select,
+.staff-applications .application-queue-search input {
+  min-height: 44px;
+  border: 1px solid var(--god-line);
+  border-radius: var(--god-control-radius);
+}
+
+.staff-applications .application-queue-tools select {
+  width: 100%;
+  min-width: 0;
+}
+
+.application-return {
+  justify-content: flex-start;
+  margin-inline: .45rem;
+}
+
+.application-share-fallback {
+  display: grid;
+  gap: 6px;
+  max-width: 26rem;
+  margin-bottom: 12px;
+}
+
+.application-share-fallback input {
+  width: 100%;
+  min-width: 0;
+}
+
+.staff-applications .admin-master-detail {
+  min-height: 0;
+  align-items: start;
+  grid-template-columns: minmax(240px, 0.52fr) minmax(0, 1.48fr);
+  gap: 14px;
+}
+
+.staff-applications .admin-list {
+  overflow-y: auto;
+}
+
+.application-queue {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.application-queue__pages {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 8px;
+  background: var(--surface);
+  border-bottom: 1px solid #373330;
+  padding: 5px 10px;
+  color: var(--bone-muted);
+  font-size: .75rem;
+}
+
+.application-queue__pages .button {
+  min-height: 32px;
+  padding: 5px 7px;
+  font-size: .8rem;
+}
+
+.application-queue__pages .button:hover {
+  background: #272422;
+}
+
+.staff-applications .admin-list__item {
+  min-height: 56px;
+  border-left-width: 3px;
+  border-bottom-width: 1px;
+  align-items: center;
+  padding: 8px 12px;
+  gap: 8px;
+}
+
+.staff-applications .admin-list__item > div {
+  gap: 2px;
+}
+
+.staff-applications .admin-list__item strong {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.application-queue__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  color: var(--muted);
+  font-size: .72rem;
+  overflow-wrap: anywhere;
+}
+
+.staff-applications .admin-list__item > .status-mark {
+  grid-column: auto;
+  padding: 4px 6px;
+}
+
+.staff-applications .admin-detail {
+  padding: clamp(14px, 2vw, 24px);
+}
+
+.staff-applications .admin-detail > header {
+  margin-bottom: 16px;
+}
+
+.application-detail-panel {
+  min-width: 0;
+  scroll-margin-top: 12px;
+}
+
+.application-heading__title,
+.application-heading__meta {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.staff-applications .application-heading__title h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+  line-height: 1.14;
+}
+
+.application-heading__meta {
+  margin-top: 6px;
+  font-size: 0.84rem;
+}
+
+.staff-applications .application-heading__meta p {
+  margin: 0;
+}
+
+.staff-applications .application-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+}
+
+.staff-applications .application-fields > div {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  padding: 7px 0;
+  border-bottom-width: 1px;
+}
+
+.application-field--wide {
+  grid-column: 1 / -1;
+}
+
+.staff-applications .application-screenshot {
+  margin: 16px 0;
+}
+
+.staff-applications .application-screenshot img {
+  max-height: 240px;
+  width: auto;
+}
+
+.staff-applications .application-history {
+  margin: 12px 0 0;
+  padding: 8px 12px;
+}
+
+.application-timeline {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.application-timeline li {
+  display: grid;
+  grid-template-columns: minmax(8rem, auto) 1fr;
+  align-items: baseline;
+  gap: 4px 12px;
+  border-top: 1px solid #373330;
+  padding: 8px 0;
+}
+
+.application-timeline time,
+.application-timeline p {
+  color: var(--muted);
+  font-size: .78rem;
+  margin: 0;
+}
+
+.staff-applications .review-fields {
+  margin-block: .55rem;
+}
+
+.application-review {
+  margin-block: 12px 16px;
+  padding: .65rem;
+  border: 1px solid var(--god-line);
+  border-radius: var(--god-control-radius);
+  background: var(--god-panel);
+}
+
+.staff-applications .application-review .review-actions {
+  margin: 0;
+}
+
+.staff-applications .application-review .button {
+  min-height: 44px;
+  padding: .5rem .68rem;
+  font-size: .84rem;
+}
+
+.application-review__notes summary {
+  display: list-item;
+  width: fit-content;
+  padding-block: .65rem .2rem;
+  color: var(--god-muted);
+  cursor: pointer;
+  font-size: .84rem;
+}
+
+.application-review__notes textarea {
+  min-width: 0;
+}
+
+.application-delivery__steps {
+  display: grid;
+  gap: .75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+
+.application-delivery__steps > div {
+  border-top: 1px solid var(--border);
+  padding-top: .5rem;
+}
+
+.application-delivery__steps dd {
+  display: grid;
+  justify-items: start;
+  gap: .25rem;
+  margin: .25rem 0 0;
+}
+
+.staff-applications--direct .admin-detail {
+  max-width: 62rem;
+}
+
+@media (min-width: 961px) {
+  .staff-applications :is(.application-queue, .application-detail-panel) {
+    height: max(260px, calc(100dvh - 196px));
+  }
+
+  .staff-applications :is(.admin-list, .application-detail-panel) {
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-gutter: stable;
+  }
+
+  .staff-applications .admin-list {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .staff-applications .application-detail-panel {
+    background: var(--surface);
+  }
+
+  .application-return { display: none; }
+}
+
+@media (max-width: 960px) {
+  .staff-applications .admin-master-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .staff-applications .admin-list {
+    max-height: none;
+  }
+
+  .staff-applications--selected .application-queue-heading,
+  .admin-master-detail--selected .application-queue { display: none; }
+
+  .application-detail-panel { background: var(--god-panel); border-radius: var(--god-panel-radius); }
+}
+
+@media (max-width: 520px) {
+  .application-queue-fields { grid-template-columns: minmax(0, 1fr); }
+  .application-share-link { justify-content: flex-start; padding-inline: 0; }
+
+  .staff-applications .application-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .application-timeline li {
+    grid-template-columns: 1fr;
+  }
+}

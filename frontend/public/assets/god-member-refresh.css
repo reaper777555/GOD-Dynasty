@@ -1,0 +1,553 @@
+/* GOD Dynasty — private cabinet, management and events. Keep public pages,
+   marketplace and other independent tools outside this theme. */
+html:root :is(.app-shell, .operations) {
+  --g26-bg: #101114;
+  --g26-rail: #141518;
+  --g26-panel: #191b20;
+  --g26-panel-raised: #24272d;
+  --g26-edge: #303238;
+  --g26-soft: #a9afb9;
+  --g26-cream: #f6f5f2;
+  --g26-radius: 11px;
+  --member-accent: var(--god-focus);
+  --member-reward: #f0c383;
+  --line: var(--g26-edge);
+  --black: var(--g26-bg);
+  --charcoal: var(--g26-rail);
+  --surface: var(--g26-panel);
+  --surface-raised: var(--g26-panel-raised);
+  --bone: var(--g26-cream);
+  --bone-muted: #c7cad0;
+  --muted: var(--g26-soft);
+  --god-text: var(--bone);
+  --god-panel: var(--surface);
+  --god-muted: var(--muted);
+  --god-line: var(--g26-edge);
+  --god-panel-radius: var(--g26-radius);
+  --god-control-radius: 8px;
+  --crimson: var(--god-action);
+  --crimson-bright: var(--member-accent);
+  --focus: var(--god-focus);
+  --sidebar-width: clamp(211px, 16vw, 232px);
+  --display: "Segoe UI Variable Text", "Segoe UI", Inter, system-ui, sans-serif;
+  background: var(--black);
+  color: var(--bone);
+  font: .9rem/1.4 var(--display);
+  font-variant-numeric: tabular-nums;
+  color-scheme: dark;
+}
+
+/* Preserve the selected blue / gold colour sets. Keep sufficient contrast
+   for white text on filled actions, reserving bright vermilion for accents. */
+html:root:not([data-god-accent="blue"], [data-god-accent="gold"]) :is(.app-shell, .operations) {
+  --member-accent: #e54746;
+  --god-focus: #ff9289;
+  --god-action: #bd3234;
+  --god-action-hover: #cb3534;
+  --god-accent-surface: #382021;
+  --god-accent-border: #834443;
+}
+
+html:root .app-shell .app-stage { background: var(--black); min-height: 100svh; }
+html:root .app-shell .app-content {
+  --content-pad: clamp(12px, 1.65vw, 28px);
+  min-width: 0;
+  width: min(100%, 1480px);
+  padding: clamp(12px, 1.2vw, 20px) var(--content-pad) 22px;
+}
+html:root .app-shell .page-title {
+  gap: 8px 14px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  padding: 0;
+  border: 0;
+}
+html:root .app-shell .page-title h1,
+.app-shell :is(.member-profile__name, .staff-overview__hero) h1 {
+  color: var(--bone);
+  font: 730 clamp(1.34rem, 1.9vw, 1.78rem)/1.16 var(--display);
+  letter-spacing: -.03em;
+  overflow-wrap: anywhere;
+}
+.app-shell .page-title p { margin-top: 4px; color: var(--muted); font-size: .86rem; }
+.app-shell .page-title__actions { flex-wrap: wrap; max-width: 100%; gap: 6px; }
+.app-shell .page-title__actions > * { max-width: 100%; }
+.app-shell .app-content .panel { padding: clamp(11px, 1vw, 16px); }
+.app-shell .panel__header { gap: 6px 12px; margin-bottom: 8px; flex-wrap: wrap; }
+.app-shell .app-content :is(.panel h2, .dashboard-shortcut-block h2, .staff-overview h2) {
+  color: var(--bone);
+  font: 680 1rem/1.3 var(--display);
+  letter-spacing: -.015em;
+}
+.app-shell .app-content .table-scroll th { color: var(--bone-muted); background: var(--charcoal); font-weight: 610; }
+.app-shell .app-content .table-scroll :is(th, td) { padding: 9px 10px; border-bottom: 1px solid var(--god-line); }
+.app-shell .app-content .table-scroll tbody tr:hover { background-color: var(--surface-raised); }
+html:root .app-shell .app-content :is(input:not([type]), input[type="text"], input[type="search"], input[type="number"], select, textarea) {
+  background-color: var(--black);
+  border-color: #41444b;
+  border-radius: var(--god-control-radius);
+  color: var(--bone);
+}
+html:root .app-shell .app-content :is(input, textarea)::placeholder { color: #a2a7b0; }
+html:root .app-shell .app-content .button { border-radius: var(--god-control-radius); }
+html:root .app-shell .app-content .button--primary { border-color: var(--god-action); background: var(--god-action); color: white; }
+html:root .app-shell .app-content .button--primary:hover:not(:disabled) { background: var(--god-action-hover); border-color: var(--god-action-hover); }
+html:root .app-shell .app-content .button--primary:disabled { background: var(--surface-raised); border-color: var(--god-line); color: var(--muted); opacity: 1; }
+html:root :is(.app-shell, .operations) :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--god-focus);
+  outline-offset: 2px;
+}
+
+/* Navigation has its own scrolling area so the account stays reachable. */
+html:root .app-shell .sidebar {
+  padding: 8px 8px max(8px, env(safe-area-inset-bottom));
+  background: var(--charcoal);
+  border-color: var(--god-line);
+}
+.app-shell .sidebar .sidebar__brand-row {
+  min-height: 41px;
+  flex: none;
+  padding: 0 7px 7px;
+  border-color: var(--god-line);
+}
+.app-shell .sidebar .brand img { width: 35px; height: 35px; }
+.app-shell .sidebar .brand > span { display: flex; align-items: baseline; gap: 5px; }
+.app-shell .sidebar .brand strong { font: 820 1.2rem/1.2 var(--display); letter-spacing: -.035em; }
+.app-shell .sidebar .brand small { color: var(--bone-muted); font-size: .9rem; font-weight: 600; }
+.app-shell .sidebar .sidebar__section-title { color: var(--bone); padding: 7px 8px 2px; font-size: .81rem; }
+.app-shell .sidebar .sidebar__switch {
+  min-height: 32px;
+  padding: 5px 8px;
+  margin: 2px 0 6px;
+  border: 0;
+  background: var(--surface-raised);
+  color: var(--bone);
+  font-weight: 580;
+  font-size: .8rem;
+}
+.app-shell .sidebar .sidebar__switch svg { color: var(--god-focus); }
+.app-shell .sidebar .sidebar__switch:hover { background: var(--god-accent-surface); }
+.app-shell .sidebar .app-nav {
+  gap: 6px;
+  scroll-padding-block: 4px;
+  overscroll-behavior: contain;
+  scrollbar-color: #484b52 transparent;
+}
+.app-shell .app-nav .staff-nav-group { gap: 1px; }
+.app-shell .app-nav .app-nav__link:hover:not(.is-active) { color: white; background: var(--surface-raised); }
+.app-shell .app-nav .staff-nav-group__title {
+  padding: 4px 8px 2px;
+  color: var(--muted);
+  font-size: .78rem;
+  line-height: 1.3;
+  font-weight: 600;
+}
+html:root .app-shell .app-nav__link {
+  flex: none;
+  gap: 9px;
+  min-height: 32px;
+  padding: 5px 7px;
+  border: 0;
+  border-inline-start: 3px solid transparent;
+  border-radius: 7px;
+  font-size: .83rem;
+  font-weight: 550;
+  line-height: 1.28;
+  color: #d8d9db;
+}
+.app-shell .app-nav .app-nav__link svg { height: 16px; width: 16px; }
+.app-shell .app-nav .app-nav__link:is(.is-active, :hover) svg { color: var(--god-focus); }
+html:root .app-shell .app-nav__link:is([aria-current="page"], .is-active) {
+  background: var(--god-accent-surface);
+  border-inline-start-color: var(--member-accent);
+  color: white;
+  font-weight: 680;
+}
+html:root .app-shell .app-nav__link:focus-visible,
+html:root .app-shell :is(.majestic-family__tabs, .majestic-family__workspace, .table-scroll, .admin-list) :focus-visible { outline-offset: -2px; }
+.app-shell .sidebar .sidebar__profile {
+  flex: none;
+  padding: 7px 3px 0;
+  margin-top: 5px;
+  border-color: var(--god-line);
+  grid-template-columns: 32px minmax(0, 1fr) 38px;
+  gap: 7px;
+}
+.app-shell .sidebar .sidebar__profile .avatar { width: 32px; height: 32px; }
+.app-shell .sidebar .sidebar__profile small { color: var(--muted); font-size: .75rem; }
+.app-shell .avatar--fallback { background: var(--surface-raised); color: var(--bone); }
+
+/* Profile, score strip and navigation. The order of these blocks is configurable. */
+.app-shell :is(.staff-overview, .dashboard-overview) { gap: 12px; grid-template-columns: minmax(0, 1fr); }
+.app-shell :is(.member-profile, .staff-overview__hero) {
+  gap: 8px 16px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+}
+.app-shell .member-profile__name { gap: 10px; }
+.app-shell .member-profile__name .avatar { border-color: var(--god-accent-border); }
+.app-shell .member-profile__name p { color: var(--muted); font-weight: 550; margin: 0 0 1px; }
+.app-shell .member-identity { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 14px; max-width: 100%; overflow-wrap: anywhere; }
+.app-shell .member-identity__id, .app-shell .member-identity__message { margin: 0; color: var(--muted); }
+.app-shell .member-identity :is(strong, bdi) { color: var(--bone); }
+.app-shell .member-identity__id strong { font-size: .9rem; }
+.app-shell .member-identity .text-link { color: var(--god-focus); border: 0; text-decoration: underline; text-underline-offset: 3px; }
+.app-shell .member-identity--unlinked .button { color: var(--bone); background: var(--god-accent-surface); border-color: var(--god-accent-border); }
+.app-shell .app-content .metric-grid {
+  gap: 0;
+  border: 1px solid var(--god-line);
+  border-radius: var(--g26-radius);
+  background: var(--surface);
+}
+html:root .app-shell .app-content .metric-grid .metric {
+  min-height: 0;
+  padding: 10px 14px;
+  gap: 2px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.app-shell .app-content .metric-grid .metric strong { font: 700 1.35rem/1.18 var(--display); font-variant-numeric: tabular-nums; }
+.app-shell .app-content .dashboard-overview .metric:nth-child(2) strong,
+.app-shell .app-content .raffle-mini > strong { color: var(--member-reward); }
+.app-shell .app-content .metric > span { color: var(--bone-muted); }
+.app-shell .app-content .metric small { font-size: .75rem; }
+.app-shell .dashboard-shortcut-block h2, .app-shell .staff-overview h2 { margin: 0 0 6px; }
+.app-shell .dashboard-shortcuts, .app-shell .staff-overview__shortcuts { gap: 7px; }
+.app-shell .dashboard-shortcuts a, .app-shell .staff-overview a {
+  min-height: 36px;
+  padding: 6px 9px;
+  gap: 7px;
+  font-weight: 550;
+  border: 0;
+  overflow-wrap: anywhere;
+}
+.app-shell :is(.dashboard-shortcuts, .staff-overview) a > svg:last-child { color: #9096a0; }
+.app-shell :is(.dashboard-shortcuts, .staff-overview) a:is(:hover, :focus-visible) { background: var(--god-accent-surface); }
+/* Keep the download action and details together on one side of the activity chart. */
+.app-shell .app-content .tradehelper-download { gap: 10px 16px; }
+.app-shell .tradehelper-download > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; min-width: 0; flex: 1 1 370px; }
+.app-shell .app-content .tradehelper-download :is(h2, p) { margin: 0; }
+.app-shell .tradehelper-download h2 { width: 100%; }
+.app-shell .tradehelper-download .text-link { color: var(--bone-muted); }
+.app-shell .tradehelper-download .button { font-weight: 630; }
+.app-shell .tradehelper-download p, .app-shell .dashboard-grid .panel p { font-size: .84rem; }
+.app-shell .dashboard-overview .dashboard-grid { gap: 10px; }
+.app-shell .dashboard-overview .arrow-link { min-height: 30px; border: 0; color: var(--god-focus); font-size: .82rem; }
+.app-shell .dashboard-activity-totals { margin-bottom: 6px; justify-content: space-between; }
+.app-shell .dashboard-activity-totals dd { font-size: 1.06rem; }
+.app-shell .member-award-progress { gap: 8px; margin-block: 10px; }
+.app-shell .member-award-progress__source { border: 0; background-color: var(--black); padding: 10px; border-radius: var(--god-control-radius); }
+.app-shell .member-award-progress__source progress, .operations .operation-progress { appearance: none; border: 0; height: 5px; background: var(--god-line); overflow: hidden; border-radius: 4px; }
+html :is(.app-shell .member-award-progress__source, .operations) progress::-webkit-progress-bar { background-color: var(--god-line); }
+html :is(.app-shell .member-award-progress__source, .operations) progress::-webkit-progress-value { background: var(--member-accent); border-radius: 4px; }
+html :is(.app-shell .member-award-progress__source, .operations) progress::-moz-progress-bar { background: var(--member-accent); border-radius: 4px; }
+.app-shell .member-bonus-goal { margin-block: 12px; padding: 0; background: transparent; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; }
+.app-shell .member-bonus-goal p { grid-column: 1 / -1; margin: 0; }
+.app-shell .member-bonus-goal select { min-width: 0; text-overflow: ellipsis; font-size: .88rem; }
+.app-shell .activity-spark {
+  width: 100%;
+  gap: clamp(4px, .7vw, 10px);
+  margin-top: 12px;
+}
+.app-shell .activity-spark > div { justify-items: center; gap: 3px; }
+.app-shell .activity-spark__bar { width: min(62%, 36px); height: clamp(62px, 9.5vh, 105px); background: var(--surface-raised); border: 0; border-radius: 5px; overflow: hidden; }
+.app-shell .activity-spark__bar i { border-radius: 5px; background: var(--member-accent); animation: none; }
+.app-shell .activity-spark time { font-size: .75rem; }
+.app-shell .activity-spark > div:hover .activity-spark__bar i { background: var(--god-focus); }
+.app-shell .raffle-mini > strong { font: 680 1.12rem/1.26 var(--display); }
+.app-shell .raffle-mini { gap: 5px; }
+.app-shell .dashboard-grid > .panel:has(.raffle-mini) {
+  background: linear-gradient(90deg, var(--surface) 44%, color-mix(in srgb,var(--surface) 58%,transparent)), url("/community.svg") right 13% center / auto 124% no-repeat var(--surface);
+}
+.app-shell :is(.dashboard-shortcuts, .staff-overview__shortcuts) a {
+  border-radius: var(--god-control-radius); border: 1px solid var(--god-line);
+}
+.app-shell :is(.dashboard-shortcuts, .staff-overview__shortcuts) a:is(:hover, :focus-visible) {
+  border-color: var(--god-accent-border); background-color: var(--god-accent-surface);
+}
+.app-shell .staff-overview__attention-grid li + li { border-top: 1px solid var(--god-line); }
+.app-shell .staff-overview__queue-link small { font-size: .79rem; }
+.app-shell .staff-overview__sections { align-items: start; }
+.app-shell .staff-overview__sections a svg:first-child { color: var(--muted); }
+.app-shell .staff-overview__sections a:hover svg:first-child { color: var(--god-focus); }
+.app-shell .staff-overview__sections .staff-overview__group h2 { font-size: .95rem; }
+.app-shell .staff-overview__hero h1 { margin-bottom: 5px; }
+@media (min-width: 760px) {
+  .app-shell .staff-overview__sections .staff-overview__group { align-self: stretch; }
+}
+@media (max-width: 760px) {
+  .app-shell .tradehelper-download > div { gap: 4px 10px; }
+  .app-shell .tradehelper-download .tradehelper-download__details { font-size: .79rem; }
+}
+/* Only combine panels when the user has left shortcuts and activity in their
+   natural order. The selected dashboard order always wins. */
+@media (min-width: 1100px) {
+  .app-shell .dashboard-overview:has(> .dashboard-shortcut-block + .tradehelper-download + .dashboard-grid:not(.dashboard-grid--single) > .panel:first-child .dashboard-activity-totals) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.14fr);
+    grid-auto-flow: row dense;
+    gap: 10px 12px;
+    & > * { grid-column: 1 / -1; }
+    & > :is(.dashboard-shortcut-block, .tradehelper-download) { grid-column: 1; }
+    & .dashboard-shortcuts { grid-template-columns: 1fr 1fr; }
+    & > .dashboard-grid { display: contents; }
+    & > .dashboard-grid > .panel:first-child {
+      grid-column: 2; grid-row: span 3; align-self: stretch;
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    & .dashboard-activity-totals > div { display: grid; gap: 2px; }
+    & .dashboard-activity-totals > div + div { text-align: right; }
+    & .dashboard-activity-totals dd { font-size: 1.36rem; line-height: 1.2; }
+    & .activity-spark { flex: 1; align-items: stretch; min-height: 120px; max-height: 235px; }
+    & .activity-spark > div { grid-template-rows: minmax(60px, 1fr) auto auto; }
+    & .activity-spark__bar { height: auto; width: min(60%, 44px); }
+    & .activity-spark__bar i { align-self: end; }
+    & .activity-spark > div:last-child strong { color: var(--god-focus); }
+    & > .dashboard-grid > .panel:last-child { grid-column: 1; }
+  }
+}
+.app-shell .balance-pair, .app-shell .shop-grid { gap: 8px; }
+.app-shell .balance-pair > div, .app-shell .shop-item { padding: 13px; border-radius: var(--g26-radius); }
+.app-shell .balance-pair > div { gap: 3px; }
+.app-shell .balance-pair strong, .app-shell .shop-item__purchase strong { font-size: 1.33rem; font-weight: 680; }
+.app-shell .balance-pair__wallet { --crimson: var(--surface); }
+.app-shell :is(.balance-pair__wallet, .wallet-chip, .shop-item__purchase) strong { color: var(--member-reward); }
+.app-shell .balance-pair p { font-size: .83rem; color: var(--muted); }
+.app-shell .shop-item { gap: 15px; border: 1px solid var(--god-line); overflow-wrap: anywhere; }
+.app-shell .shop-item:focus-within { border-color: var(--god-accent-border); }
+.app-shell .shop-item__purchase > div { grid-template-columns: auto 1fr; gap: 3px 5px; align-items: baseline; }
+.app-shell .shop-item__purchase small { grid-column: 1 / -1; font-size: .79rem; }
+.app-shell .shop-grid:has(> .shop-item:nth-child(4):last-child) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+.app-shell .orders-panel:has(.state--empty) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; align-items: center; }
+.app-shell .orders-panel .state--empty { min-height: 0; padding: 6px; justify-items: start; text-align: left; }
+.app-shell .orders-panel .state--empty p { margin: 0; }
+.app-shell .orders-panel .panel__header { margin: 0; }
+html:root .app-shell .app-content .shop-item .button--primary:disabled { background-color: var(--surface-raised); color: var(--bone-muted); border-color: var(--god-line); }
+.app-shell .shop-item h2 { font-size: 1.05rem; font-weight: 680; line-height: 1.25; margin-bottom: 4px; }
+.app-shell .shop-item p { margin-bottom: 0; }
+.app-shell .shop-item__purchase { flex-wrap: wrap; gap: 6px; }
+.app-shell .wallet-chip { min-width: 0; padding: 6px 12px; border-radius: var(--god-control-radius); }
+.app-shell .panel__toolbar .segmented { background: var(--charcoal); border-radius: var(--god-control-radius); }
+.app-shell .panel__toolbar .segmented button:is([aria-pressed="true"], [aria-selected="true"]) {
+  color: var(--bone);
+  background: var(--god-accent-surface);
+  box-shadow: inset 0 -2px var(--member-accent);
+}
+
+/* Staff queues, shortcuts and task groups share one compact navigation rhythm. */
+
+.app-shell .staff-overview__hero img { width: 56px; }
+.app-shell .staff-overview__state { gap: 3px 12px; }
+.app-shell .staff-overview__state .status-mark { background: transparent; border: 0; padding: 1px 0; min-height: 0; font-size: .81rem; font-weight: 560; }
+.app-shell .staff-overview__state .status-mark::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-inline-end: 6px; border-radius: 50%; background: currentColor; }
+.app-shell .staff-overview__attention-grid, .app-shell .staff-overview__sections { gap: 8px; }
+.app-shell .staff-overview__group { padding: 10px 5px 5px; border: 0; }
+.app-shell .staff-overview__group > :is(h2, h3) { padding-inline: 8px; margin-bottom: 4px; font-size: .9rem; }
+.app-shell .staff-overview__attention-grid .staff-overview__group { border: 1px solid var(--god-line); align-self: start; }
+.app-shell .staff-overview__queue-count { color: var(--god-focus); background: var(--god-accent-surface); border-radius: 6px; min-width: 24px; padding: 2px 6px; text-align: center; }
+.app-shell .staff-overview__queue-age { color: var(--member-reward); font-size: .79rem; }
+.app-shell .staff-overview__sections .staff-overview__group { background: var(--surface); padding: 5px; border: 1px solid var(--god-line); }
+.app-shell .staff-overview__sections h2 { padding: 5px 8px 9px; border-bottom: 1px solid var(--god-line); }
+.app-shell .staff-overview__sections a { min-height: 32px; font-size: .84rem; }
+.app-shell .staff-overview__shortcuts a { padding: 10px; }
+.app-shell .staff-overview__shortcuts a > svg:first-child { width: 22px; }
+.app-shell .staff-overview__shortcuts small { font-weight: 400; line-height: 1.33; }
+.app-shell .staff-applications .application-queue-tools { border: 0; gap: 6px; }
+.app-shell .staff-applications .page-title__actions .button--quiet { background: var(--surface); }
+.app-shell .staff-applications .page-title__actions .button--quiet:hover { background: var(--surface-raised); }
+.app-shell .admin-list__item { background-color: var(--surface); }
+.app-shell .admin-list__item:hover { background-color: var(--surface-raised); }
+.app-shell .admin-list__item.is-selected { background-color: var(--god-accent-surface); }
+
+/* Family balances, journal, garage, roster and presence history. */
+.app-shell :is(.majestic-family, .member-roster, .majestic-members-layout) { --majestic-line: var(--god-line); max-width: 100%; }
+.app-shell .majestic-family__balance {
+  gap: 6px 11px;
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: var(--g26-radius);
+}
+.app-shell .majestic-family__balance-icon { border: 0; border-radius: 6px; color: var(--member-reward); background: #2b2621; }
+.app-shell .majestic-family__balance strong { color: var(--member-reward); font-size: 1.33rem; }
+.app-shell .majestic-family__balance-source { margin: 2px 0 0; }
+.app-shell .majestic-family__search { gap: 8px; padding: 10px 12px; }
+.app-shell .majestic-family__search-fields { gap: 6px 9px; }
+.app-shell :is(.majestic-members-layout, .majestic-members__filters) { gap: 9px; }
+.app-shell .majestic-members__filters { padding: 7px 12px 10px; }
+.app-shell .majestic-family__section-header { padding: 10px 12px 7px; }
+.app-shell .majestic-family__section-header h2 { font-size: .98rem; }
+.app-shell .majestic-members__column-labels { padding-block: 7px; }
+.app-shell .majestic-members-layout > section { border-color: var(--god-line); border-radius: var(--g26-radius); }
+.app-shell :is(.majestic-members__filter-buttons, .majestic-family__tabs, .majestic-family__search-source) button[aria-pressed="true"] {
+  background: var(--god-accent-surface);
+  border-color: var(--god-accent-border);
+  color: white;
+  box-shadow: inset 0 -2px var(--member-accent);
+}
+.app-shell .majestic-members__name { font-size: .9rem; }
+.app-shell .majestic-members__static, .app-shell .majestic-members__rank { color: var(--bone-muted); }
+.app-shell :is(.majestic-members__scroll, .majestic-recent-events__scroll, .admin-list, .table-scroll) { scrollbar-color: #484b52 transparent; }
+.app-shell .majestic-recent-events__day h3 { background: var(--charcoal); color: var(--bone-muted); }
+.app-shell :is(.majestic-members__list, .majestic-recent-events__list) > li { padding-block: 7px; }
+.app-shell :is(.majestic-members__list, .majestic-recent-events__list) > li:hover { background: var(--surface-raised); }
+
+@media (min-width: 921px) {
+  .app-shell .app-content .button { min-height: 36px; padding: 6px 12px; font-size: .85rem; }
+  .app-shell .app-content :is(.application-queue-tabs button, .member-bonus-goal select, .majestic-family__tabs button, .majestic-members__filter-buttons button, .majestic-members__search input, .majestic-family__search-fields input) { min-height: 36px; padding-block: 6px; }
+  html:root .app-shell .app-content .dashboard-overview .metric + .metric { border-inline-start: 1px solid var(--god-line); }
+  .app-shell .shop-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+  .app-shell .staff-overview__sections { grid-template-columns: repeat(auto-fit, minmax(min(100%, 212px), 1fr)); }
+  .app-shell .staff-overview__shortcuts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 224px), 1fr)); }
+}
+@media (min-width: 1280px) {
+  .app-shell .majestic-family__search { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  .app-shell .majestic-family__search > :not(.majestic-family__search-fields, .majestic-family__search-actions) { grid-column: 1 / -1; }
+}
+@media (min-width: 1100px) and (max-height: 745px) {
+  html:root .app-shell .app-content:has(> .dashboard-overview) { padding-block: 7px; }
+  .app-shell .dashboard-overview .panel { padding-block: 10px; }
+  .app-shell .dashboard-overview .tradehelper-download { gap: 7px; }
+  .app-shell .dashboard-overview .dashboard-shortcuts { gap: 5px 7px; }
+  html:root .app-shell .app-content .dashboard-overview .metric-grid .metric { padding-block: 8px; }
+}
+@media (max-width: 920px) {
+  html:root .app-shell .mobile-app-header { background: var(--charcoal); border-bottom: 1px solid var(--god-line); height: 50px; padding: 3px 10px; }
+  .app-shell .sidebar .sidebar__switch, html:root .app-shell .app-nav__link,
+  .app-shell .dashboard-shortcuts a, .app-shell .staff-overview a,
+  .app-shell .sidebar__profile button, .app-shell .member-identity .text-link { min-height: 44px; }
+  .app-shell .member-identity .text-link { display: inline-flex; align-items: center; }
+  .app-shell .member-profile { gap: 2px 12px; }
+  .app-shell .member-identity { gap: 0 12px; }
+  .app-shell .staff-overview__hero img { width: 42px; }
+  .app-shell .app-content :is(input:not([type="checkbox"], [type="radio"]), textarea, select) { font-size: max(1rem, 16px); }
+  .app-shell .staff-applications .page-title__actions { display: grid; width: 100%; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+  .app-shell .staff-applications .page-title__actions .button--quiet { padding: 5px 8px; font-size: .82rem; }
+  .app-shell .sidebar .sidebar__profile { grid-template-columns: 32px minmax(0, 1fr) 44px; }
+  .app-shell .sidebar .sidebar__profile button { width: 44px; }
+}
+@media (max-width: 760px) {
+  html:root .app-shell .app-content .metric-grid .metric { padding: 8px 10px; }
+  html:root .app-shell .app-content .dashboard-overview .metric:nth-child(n+3) { border-top: 1px solid var(--god-line); }
+  html:root .app-shell .app-content .dashboard-overview .metric:nth-child(even) { border-inline-start: 1px solid var(--god-line); }
+  .app-shell .app-content .dashboard-overview .metric strong { font-size: 1.16rem; }
+  .app-shell .staff-overview, .app-shell .dashboard-overview { gap: 10px; }
+  .app-shell .dashboard-shortcuts a { padding-inline: 7px; gap: 5px; }
+  .app-shell .dashboard-overview .arrow-link { min-height: 44px; }
+  .app-shell .tradehelper-download > .button { width: 100%; }
+  .app-shell .shop-item .shop-item__purchase { flex-direction: row; align-items: end; }
+  .app-shell .shop-item__purchase .button { width: auto; max-width: 100%; }
+  .app-shell .member-award-progress { grid-template-columns: 1fr 1fr; }
+  .app-shell .member-award-progress__source:not(.member-bonus-goal) { padding: 9px; }
+  .app-shell .member-award-progress__source :is(small, p) { font-size: .79rem; }
+  .app-shell .staff-overview__sections a { min-height: 44px; }
+  .app-shell .majestic-members__filters { padding-inline: 9px; }
+  .app-shell .majestic-members__list.majestic-members__list--combined > li { row-gap: 3px; }
+  .app-shell .majestic-family__search { padding-inline: 9px; }
+}
+@media (max-width: 420px) {
+  .app-shell .staff-overview__hero { gap: 4px; }
+  .app-shell .dashboard-shortcuts a { grid-template-columns: 16px minmax(0, 1fr); }
+  .app-shell .dashboard-shortcuts a > svg:last-child { display: none; }
+  .app-shell .member-identity { width: 100%; }
+  .app-shell .member-bonus-goal { grid-template-columns: 1fr; }
+  .app-shell .member-award-progress { grid-template-columns: 1fr; }
+  .app-shell .activity-spark time { font-size: .69rem; }
+}
+@media (max-height: 430px) and (max-width: 920px) {
+  .app-shell .sidebar.is-open { overflow-y: auto; }
+  .app-shell .sidebar .app-nav { flex: none; overflow-y: visible; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell .activity-spark__bar i { animation: none; }
+  .app-shell .sidebar { transition: none; }
+}
+/* Event list and the currently selected event share a single viewport.
+   The editor and list-only view retain the full width. */
+.operations .operations-header {
+  padding: 9px max(16px, calc((100% - 1320px) / 2));
+  border-color: var(--god-line);
+  background: var(--charcoal);
+}
+.operations .brand img { width: 36px; height: 36px; }
+.operations .brand > span { display: flex; align-items: baseline; gap: 5px; }
+.operations .brand strong { font: 820 1.2rem/1.2 var(--display); letter-spacing: -.035em; }
+.operations .brand small { color: var(--bone-muted); font-weight: 580; font-size: .9rem; }
+.operations .operations-header .text-link { font-size: .88rem; font-weight: 600; color: var(--god-focus); }
+.operations .operations-main { width: min(1320px, calc(100% - 32px)); padding: 18px 0 42px; }
+.operations .operations-main h1 {
+  margin-bottom: 16px;
+  font: 740 clamp(1.38rem, 2.2vw, 1.85rem)/1.16 var(--display);
+  letter-spacing: -.034em;
+}
+.operations :is(.operations-list, .operation-detail, .operation-form) { gap: 12px; }
+.operations .operations-list { margin-bottom: 12px; }
+.operations :is(.operation-panel, .operation-link) {
+  padding: clamp(12px, 1.25vw, 18px);
+  border: 1px solid var(--god-line);
+  border-radius: var(--god-panel-radius);
+  background: var(--surface);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.operations .operation-links { gap: 8px; }
+.operations .operation-link { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 10px; padding: 11px 12px; }
+.operations .operation-link strong { flex: 1 1 auto; font-size: .94rem; }
+.operations .operation-link small { flex: 1 0 100%; color: var(--muted); line-height: 1.4; }
+.operations .operation-link time { white-space: nowrap; }
+.operations .operation-link:hover { border-color: var(--god-accent-border); background-color: var(--surface-raised); }
+.operations .operation-link[aria-current] { border-color: var(--god-accent-border); background: var(--god-accent-surface); }
+.operations .operation-panel :is(h2,h3) { margin: 0 0 6px; font-size: 1.02rem; font-weight: 650; }
+.operations .operation-heading { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--god-line); gap: 7px; }
+.operations .operation-heading h2 { font: 730 clamp(1.2rem, 2vw, 1.45rem)/1.22 var(--display); letter-spacing: -.025em; }
+.operations .operation-heading p { margin: 0; color: var(--muted); }
+.operations .operation-summary-grid p { margin-top: 5px; }
+.operations .operation-summary-grid { gap: 12px 24px; }
+.operations .operation-prizes li { border-color: var(--god-line); }
+.operations .operation-prizes li:last-child { border-bottom: none; }
+.operations .operation-prizes strong { color: var(--member-reward); }
+.operations .operation-stats .metric { background: var(--charcoal); min-height: 0; padding: 10px; gap: 4px; }
+.operations .operation-stats .metric strong { font: 710 1.32rem/1.24 var(--display); }
+.operations .operation-stats .metric:last-child strong { color: var(--member-reward); }
+.operations .operation-progress { height: 6px; margin-top: 9px; }
+.operations .operation-panel .text-muted { color: var(--muted); font-size: .84rem; }
+.operations :is(.operation-evidence, .operation-review-form) { border-color: var(--god-line); margin-top: 12px; padding-top: 12px; }
+.operations .operation-panel :is(input:not([type=checkbox],[type=radio]),select,textarea) { min-width: 0; max-width: 100%; background: var(--black); color: var(--bone); border: 1px solid #41444b; border-radius: var(--god-control-radius); }
+.operations .button--primary:not(:disabled) { background: var(--god-action); color: #fff; border-color: var(--god-action); }
+.operations .button--primary:hover:not(:disabled) { background: var(--god-action-hover); }
+@media (min-width: 1060px) {
+  .operations .operations-main:has(> .operations-list + .operation-detail) {
+    display: grid;
+    grid-template-columns: minmax(255px, .34fr) minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: start;
+  }
+  .operations-main h1 { grid-column: 1 / -1; }
+  .operations-main:has(> .operation-detail) .operations-list {
+    max-height: calc(100dvh - 24px);
+    position: sticky;
+    top: 12px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #484b52 transparent;
+  }
+  .operations-main:has(> .operation-detail) .operation-links { grid-template-columns: 1fr; }
+  .operations .operations-list .button { justify-self: stretch; }
+  html:root .operations .operations-list :focus-visible { outline-offset: -3px; }
+}
+@media (max-width: 700px) {
+  .operations .operations-main { width: calc(100% - 20px); padding-top: 13px; }
+  .operations .operations-main h1 { margin-bottom: 10px; }
+  .operations .operations-header { gap: 8px; padding: 6px 12px; }
+  .operations .operations-header .text-link { display: inline-flex; min-height: 44px; align-items: center; }
+  .operations .operation-link { gap: 3px 7px; padding: 8px 10px; }
+  .operations .operation-link small { font-size: .78rem; }
+  .operations .operation-panel :is(input, select, textarea) { font-size: max(1rem, 16px); }
+  .operations .operation-review-list > li { flex-wrap: wrap; }
+}
+@media (max-width: 370px) {
+  .operations .brand img { width: 30px; height: 30px; }
+  .operations .brand small { display: none; }
+}

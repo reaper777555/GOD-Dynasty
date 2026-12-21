@@ -1,0 +1,94 @@
+/* Admission and invitation are separate states. No preparation widgets. */
+html:root .public-shell #main-content:has(>.gd-join){width:100%;max-width:none}
+html:root .public-shell #main-content>.join-page.gd-join{
+ --j-edge:#303441;--j-mute:#b5bfce;--j-space:clamp(16px,2vw,26px);
+ box-sizing:border-box;
+ width:min(820px,calc(100% - 2 * var(--gd-gutter,clamp(12px,2.5vw,44px))));
+ /* Reset named tracks left by the former two-column invitation layout. */
+ max-width:100%;display:grid;grid-template:none / minmax(0,1fr);gap:14px;
+ grid-auto-flow:row;align-items:start;
+ margin:clamp(8px,3vh,34px) auto 36px;padding:0;
+ background:none;border:0;box-shadow:none;color:#f6f7fc;
+ font:450 16px/1.48 var(--gd-font,system-ui,sans-serif);
+ & :is(h1,h2,p,.join-page__share,.join-page__banner,.join-page__intro,.join-page__guide,.join-page__actions){
+   margin:0;padding:0;width:auto;max-width:none;min-height:0;min-width:0;grid-area:auto
+ }
+ & h1{color:inherit;font:780 clamp(24px,2.1vw,32px)/1.16 var(--gd-font,system-ui);letter-spacing:-.04em}
+ & p{font:450 15px/1.55 var(--gd-font,system-ui);color:var(--j-mute);overflow-wrap:anywhere}
+ & :is(a,button,input,summary):focus-visible{outline:2px solid #ff90a6;outline-offset:3px}
+ & .gd-join__icon{display:inline-block;flex:none}
+ & .button{
+  display:inline-flex;justify-content:center;align-items:center;gap:8px;
+  box-sizing:border-box;min-height:45px;width:fit-content;max-width:100%;margin:0;
+  padding:10px 16px;font:650 14px/1.35 var(--gd-font,system-ui);letter-spacing:0;
+  white-space:normal;background:#252935;border:1px solid #414757;border-radius:10px;
+  color:#fff;text-decoration:none;text-align:center;box-shadow:none;cursor:pointer
+ }
+ & .button span{display:inline-flex;align-items:center;gap:7px}
+ & .button.button--primary,& .join-page__share .button{
+  background:var(--gd-button-fill,linear-gradient(165deg,#e53454,#b71943));border-color:#ff6781
+ }
+ & .button:disabled{opacity:.55;cursor:default}
+ & .text-link{
+  display:inline-flex;align-items:center;gap:7px;justify-self:start;min-height:32px;color:#ff9bae;
+  font:600 14px/1.35 var(--gd-font,system-ui);text-decoration:none
+ }
+ & .text-link svg{width:16px;height:16px}
+ & .join-page__banner,& .gd-join__side>section{
+   border:1px solid var(--j-edge);border-radius:16px;padding:var(--j-space);
+   background:linear-gradient(120deg,#191c25,#14171e);box-shadow:none;
+   position:relative;overflow:visible;display:grid;gap:12px;grid-template-columns:minmax(0,1fr);
+ }
+ & .join-page__banner{isolation:isolate}
+ & .join-page__banner::before,& .join-page__banner::after{display:none}
+ & .gd-join__art{display:block;position:absolute;inset:var(--j-space) var(--j-space) auto auto;width:44px;height:44px;z-index:1}
+ & .gd-join__art .join-page__seal{display:block;position:static;inset:auto;width:44px;height:44px;border-radius:50%;transform:none;box-shadow:none}
+ & .join-page__intro{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);background:none}
+ & .join-page__intro h1{display:flex;align-items:center;padding-right:52px;min-height:44px;text-wrap:balance}
+ & .join-page__intro strong{font-weight:650;color:#f7f8ff}
+ & .join-page__intro>p>strong{white-space:normal}
+ & .join-page__actions{display:flex;flex-wrap:wrap;gap:10px}
+ & :is(.gd-join__side,.join-page__guide,.gd-join__current){display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}
+ & .gd-join__current p{color:#d6dee9}
+ & .gd-join__current .join-page__application-status strong{color:#ff9caf}
+ & .gd-join__current .join-page__retry{color:#ffd699}
+ & .gd-join__side h2{display:flex;align-items:center;gap:9px;font-size:18px;letter-spacing:-.02em}
+ & .gd-join__side h2 svg{color:#ff7992}
+ & .join-page__notifications{
+  display:block;min-width:0;width:100%;max-width:100%;padding:0 13px;background:#11141c;
+  color:#eceef6;border:1px solid var(--j-edge);border-radius:9px;font-size:14px
+ }
+ & .join-page__notifications>summary{min-height:44px;padding:11px 13px;margin:0 -13px;cursor:pointer}
+ & .join-page__notifications[open]{padding-bottom:14px}
+ &.gd-invite{
+   max-width:710px;grid-template-columns:52px minmax(0,1fr);gap:14px;
+   border:1px solid var(--j-edge);border-radius:16px;align-items:center;
+   background:linear-gradient(110deg,#1b1e28,#151820);
+   padding:var(--j-space);
+ }
+ &.gd-invite .gd-invite__mark{display:block;object-fit:contain;width:52px;height:52px}
+ &.gd-invite>h1{grid-area:1/2}
+ &.gd-invite>p,&.gd-invite>.join-page__share,&.gd-invite>a{grid-column:1/-1}
+ &.gd-invite>.join-page__share{display:grid;gap:8px;grid-template-columns:minmax(0,1fr);border:none;box-shadow:none;background:none}
+ &.gd-invite .join-page__share label{font-size:13px;font-weight:600;color:#e6e9f1}
+ &.gd-invite .join-page__share-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;min-width:0}
+ &.gd-invite .join-page__share-line input{
+  min-height:46px;min-width:0;width:100%;background:#0d1017;color:#f6f7fb;border-radius:9px;
+  padding:9px 12px;border:1px solid #393e4e;font:500 16px/1.35 var(--gd-font,system-ui)
+ }
+ &.gd-invite .join-page__share-status{color:#79e4bc;font-size:14px}
+ &.gd-invite .join-page__share-status:empty{display:none}
+ &.gd-invite>a:before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 0 1.5px 1.5px;transform:rotate(45deg)}
+ @media (max-width:640px){
+   &.gd-invite{grid-template-columns:38px minmax(0,1fr);gap:12px}
+   &.gd-invite .gd-invite__mark{width:38px;height:38px}
+   &.gd-invite .join-page__share-line{grid-template-columns:minmax(0,1fr)}
+   & .button{width:100%;padding-inline:9px;font-size:14px}
+   & .join-page__actions{display:grid;grid-template-columns:minmax(0,1fr)}
+   & :is(.join-page__banner,.gd-join__side>section){padding:15px}
+   & :is(.gd-join__art,.gd-join__art .join-page__seal){width:36px;height:36px}
+   & .join-page__intro h1{font-size:23px;min-height:36px;padding-right:43px}
+ }
+ @media(hover:hover){& .button:not(:disabled):hover{filter:brightness(1.13)} & .text-link:hover{text-decoration:underline}}
+ @media(prefers-reduced-motion:no-preference){& .button{transition:filter .16s,transform .16s} & .button:active{transform:translateY(1px)}}
+}

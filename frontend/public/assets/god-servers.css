@@ -1,0 +1,180 @@
+/* GOD home directory. Keep the public frame, independent of the member UI. */
+.public-shell--landing > #main-content > #game-servers.game-server-list {
+  --gsv-panel:var(--gd-panel,#191b20); --gsv-edge:var(--gd-edge,#303238);
+  --gsv-muted:var(--gd-muted,#a9afb9); --gsv-hot:var(--gd-hot,#e54746);
+  --gsv-light:var(--gd-accent,#ff8681); --gsv-well:#141519;
+  container:god-servers / inline-size;
+  display:grid;grid-template-columns:max-content auto minmax(0,1fr) max-content;
+  align-items:center;gap:10px 12px;padding:15px 0 11px;
+  color:#f6f5f2;scroll-margin-top:78px;
+}
+.public-shell--landing #game-servers [hidden]{display:none!important}
+.public-shell--landing #game-servers > * {grid-column:1/-1;min-width:0}
+.public-shell--landing #game-servers :is(button,input,select):focus-visible {outline:2px solid var(--gsv-light);outline-offset:2px}
+.public-shell--landing #game-servers :is(button,select){cursor:pointer;touch-action:manipulation}
+.public-shell--landing #game-servers button:disabled{cursor:wait}
+.public-shell--landing #game-servers .game-server-list__header{display:contents}
+.public-shell--landing #game-servers .game-server-list__header > :first-child {grid-row:1;grid-column:1;margin:0 12px 0 0}
+.public-shell--landing #game-servers .game-server-list__header h2 {
+  margin:0;color:#f6f5f2;font:720 clamp(21px,1.93vw,28px)/1.16 system-ui,sans-serif;letter-spacing:-.036em;
+}
+.public-shell--landing #game-servers .game-server-list__header p {display:none}
+.public-shell--landing #game-servers .game-server-list__refresh {
+  grid-row:1;grid-column:4;display:flex;justify-content:center;align-items:center;gap:6px;min-height:38px;
+  padding:0 11px;background:var(--gsv-panel);border:1px solid var(--gsv-edge);border-radius:8px;
+  color:#d5d7dc;font-size:13px;font-weight:600;
+}
+.public-shell--landing #game-servers .game-server-list__refresh:before {
+  content:"";width:16px;height:16px;background:currentColor;
+  mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3E%3Cpath d='M21 5v6h-6M3 19v-6h6M3.3 8a9 9 0 0 1 17.4 3M20.7 16a9 9 0 0 1-17.4-3'/%3E%3C/svg%3E");
+}
+.public-shell--landing #game-servers .game-server-list__refresh:hover {color:white;border-color:#646975}
+.public-shell--landing #game-servers .game-server-list__filter {
+  grid-row:1;grid-column:2;display:grid;grid-template-columns:auto auto auto;gap:2px;
+  width:max-content;max-width:100%;margin:0;padding:3px;border:1px solid var(--gsv-edge);
+  border-radius:10px;background:var(--gsv-well);
+}
+.public-shell--landing #game-servers .game-server-list__filter button {
+  min-width:0;min-height:30px;margin:0;padding:6px 12px;line-height:1.2;font-size:13px;font-weight:600;
+  color:#c6c9d1;background:none;border:0;border-radius:7px;white-space:normal;
+}
+.public-shell--landing #game-servers .game-server-list__filter button:hover {background:#292c32;color:#fff}
+.public-shell--landing #game-servers .game-server-list__filter button[aria-pressed=true] {
+  background:color-mix(in srgb,var(--gsv-hot) 13%,var(--gsv-panel));color:var(--gsv-light)
+}
+.public-shell--landing #game-servers .gsv-tools {
+  grid-column:3;grid-row:1;display:grid;align-items:center;justify-self:end;
+  grid-template-columns:minmax(0,1fr) auto;gap:8px;width:min(100%,420px)
+}
+.public-shell--landing #game-servers .gsv-tools label {min-width:0;display:block;position:relative;margin:0}
+.public-shell--landing #game-servers .gsv-tools svg {
+  position:absolute;top:50%;left:10px;transform:translateY(-50%);width:17px;height:17px;pointer-events:none;color:var(--gsv-muted);
+}
+.public-shell--landing #game-servers .gsv-tools :is(input,select) {
+  display:block;margin:0;min-width:0;width:100%;height:38px;min-height:0;
+  padding:0 8px 0 35px;border:1px solid var(--gsv-edge);border-radius:8px;color:#f6f5f2;
+  background:var(--gsv-well);color-scheme:dark;font:500 13px/1.3 system-ui,sans-serif;
+}
+.public-shell--landing #game-servers .gsv-tools select {background:var(--gsv-panel);padding-right:4px;}
+.public-shell--landing #game-servers .gsv-tools input::placeholder {color:var(--gsv-muted)}
+.public-shell--landing #game-servers .game-server-list__warning {margin:0;color:#ffda90;font-size:14px}
+.public-shell--landing #game-servers .game-server-list__project {--gsv-cols:5;margin:0;padding:0}
+.public-shell--landing #game-servers .game-server-list__project:where([aria-labelledby=game-servers-russiaonline]) {--gsv-cols:4}
+.public-shell--landing #game-servers .game-server-list__project h3 {
+  display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.3;font-weight:650;margin:0 0 6px;color:#f3f4f6;
+}
+.public-shell--landing #game-servers .game-server-list__project h3 span {color:var(--gsv-muted);font-size:13px;font-weight:500}
+.public-shell--landing #game-servers .game-server-list__project h3[data-gsv-matches] span {display:none}
+.public-shell--landing #game-servers .game-server-list__project h3[data-gsv-matches]::before {content:attr(data-gsv-matches);order:1;color:var(--gsv-muted);font-size:13px;font-weight:500}
+.public-shell--landing #game-servers .game-server-list__project h3[data-gsv-players]::after {
+  content:attr(data-gsv-players);order:2;margin-left:auto;font-size:13px;color:var(--gsv-muted);font-weight:550;font-variant-numeric:tabular-nums;
+}
+.public-shell--landing #game-servers .game-server-list__grid {
+  display:grid;grid-template-columns:repeat(var(--gsv-cols),minmax(0,1fr));gap:7px;
+  margin:0;padding:0;background:none;border:0;overflow:visible;
+}
+.public-shell--landing #game-servers .game-server-card {
+  display:grid;min-width:0;align-items:center;grid-template-columns:26px auto minmax(0,1fr) auto 25px;
+  grid-template-areas:"logo name name count star" "logo id state queue star";gap:3px 4px;
+  padding:9px 8px;line-height:1.28;border:1px solid var(--gsv-edge);border-radius:10px;background:var(--gsv-panel);
+}
+.public-shell--landing #game-servers .game-server-card[data-gsv-family] {border-left:3px solid var(--gsv-hot);padding-left:6px}
+.public-shell--landing #game-servers .game-server-card[data-gsv-favorite] {
+  border-color:#977743;background:#26221e;
+}
+.public-shell--landing #game-servers :is(.game-server-card__identity,.game-server-card__metrics) {display:contents}
+.public-shell--landing #game-servers .game-server-card__logo {
+  grid-area:logo;display:block;width:26px;height:26px;max-width:100%;border:0;
+  padding:0;object-fit:contain;background:none;filter:none;
+}
+.public-shell--landing #game-servers .game-server-card__identity strong {
+  grid-area:name;min-width:0;font:650 14px/1.25 system-ui,sans-serif;letter-spacing:-.018em;overflow-wrap:anywhere;color:white;
+}
+.public-shell--landing #game-servers .game-server-card__id {
+  grid-area:id;padding:0;background:none;border:0;color:var(--gsv-muted);font:550 12px/1.3 system-ui,sans-serif;
+}
+.public-shell--landing #game-servers :is(.game-server-card__state,.game-status-flag) {
+  grid-area:state;display:inline-flex;align-items:center;gap:4px;font-size:12px;color:#b8c2c8;overflow-wrap:anywhere;white-space:normal;
+}
+.public-shell--landing #game-servers :is(.game-server-card__state,.game-status-flag) i {
+  width:6px;height:6px;flex-shrink:0;box-shadow:none;
+}
+.public-shell--landing #game-servers [data-gsv-long-state] :is(.game-server-card__state,.game-status-flag) {
+  grid-column:2/4;
+}
+.public-shell--landing #game-servers [data-gsv-long-state] .game-server-card__id {
+  grid-area:logo;align-self:end;font-size:11px;text-align:center;
+}
+.public-shell--landing #game-servers [data-gsv-long-state] .game-server-card__logo {
+  align-self:start;height:20px;
+}
+.public-shell--landing #game-servers .game-server-card__count {
+  grid-area:count;align-self:baseline;text-align:right;color:var(--gsv-muted);font-size:12px;white-space:nowrap;margin:0;font-variant-numeric:tabular-nums;
+}
+.public-shell--landing #game-servers .game-server-card__count b {font:700 16px/1.26 system-ui,sans-serif;color:#fff;letter-spacing:-.02em}
+.public-shell--landing #game-servers .game-server-card__count small {display:block}
+.public-shell--landing #game-servers .game-server-card__queue {
+  grid-area:queue;align-self:baseline;text-align:right;font-size:12px;font-variant-numeric:tabular-nums;color:var(--gsv-muted);
+}
+.public-shell--landing #game-servers .gsv-star {
+  grid-area:star;display:grid;place-items:center;justify-self:center;align-self:center;
+  width:34px;height:36px;margin:0;padding:0;
+  border:0;border-radius:7px;background:transparent;color:#9299a8;cursor:pointer;
+}
+.public-shell--landing #game-servers .gsv-star svg {width:18px;height:18px}
+.public-shell--landing #game-servers .gsv-star:hover {background:#ffffff0b;color:#ffdb89}
+.public-shell--landing #game-servers .gsv-star[aria-pressed=true] svg {color:#ffd37a;fill:currentColor}
+.public-shell--landing #game-servers .gsv-foot {display:flex;align-items:center;justify-content:center}
+.public-shell--landing #game-servers .gsv-foot:not(:has(>:not([hidden],.gsv-live))) {height:0;margin-top:-10px}
+.public-shell--landing #game-servers .gsv-live {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.public-shell--landing #game-servers .gsv-toggle,.public-shell--landing #game-servers .gsv-empty button {
+  display:inline-flex;gap:6px;align-items:center;justify-content:center;padding:6px 12px;min-height:35px;
+  border:0;border-radius:8px;background:none;color:var(--gsv-light);font-weight:630;font-size:14px;
+}
+.public-shell--landing #game-servers .gsv-toggle:hover,.public-shell--landing #game-servers .gsv-empty button:hover {color:white;background:#ffffff0a}
+.public-shell--landing #game-servers .gsv-toggle[aria-expanded=true] svg {transform:rotate(180deg)}
+.public-shell--landing #game-servers .gsv-empty {text-align:center;padding:10px;font-size:14px;color:var(--gsv-muted)}
+@container god-servers (max-width:1230px) {
+  .public-shell--landing #game-servers .game-server-list__project {--gsv-cols:4}
+  .public-shell--landing #game-servers .game-server-list__filter button {padding-inline:9px}
+}
+@container god-servers (max-width:1080px) {
+  .public-shell--landing #game-servers .game-server-list__refresh {width:38px;min-width:0;font-size:0;padding:0;gap:0}
+  .public-shell--landing #game-servers .game-server-list__header > :first-child {margin:0}
+}
+@container god-servers (max-width:985px) {
+  .public-shell--landing #game-servers .game-server-list__project {--gsv-cols:3}
+  .public-shell--landing #game-servers .game-server-list__header > :first-child {grid-column:1/4}
+  .public-shell--landing #game-servers .game-server-list__refresh {width:auto;font-size:13px;padding:0 10px;gap:6px}
+  .public-shell--landing #game-servers .game-server-list__filter {grid-column:1/3;grid-row:2}
+  .public-shell--landing #game-servers .gsv-tools {grid-column:3/-1;grid-row:2}
+}
+@container god-servers (max-width:740px) {
+  .public-shell--landing #game-servers .game-server-list__project {--gsv-cols:2}
+  .public-shell--landing #game-servers .game-server-list__filter {grid-column:1/-1;width:100%}
+  .public-shell--landing #game-servers .gsv-tools {grid-column:1/-1;grid-row:3;width:100%}
+  .public-shell--landing #game-servers .gsv-tools input {font-size:16px}
+}
+@container god-servers (max-width:495px) {
+  .public-shell--landing #game-servers .game-server-list__project {--gsv-cols:1}
+  .public-shell--landing #game-servers .game-server-list__header h2 {font-size:20px}
+  .public-shell--landing #game-servers .game-server-list__filter button {padding:6px 4px;font-size:12px;min-height:33px}
+  .public-shell--landing #game-servers .game-server-list__grid {gap:5px}
+  .public-shell--landing #game-servers .game-server-card {
+    grid-template-columns:30px auto minmax(0,1fr) auto 34px;padding-block:6px;column-gap:7px;
+  }
+  .public-shell--landing #game-servers .game-server-card__identity strong {font-size:15px}
+  .public-shell--landing #game-servers .gsv-star {width:40px;height:40px}
+  .public-shell--landing #game-servers .gsv-tools :is(select,input) {height:40px}
+}
+@container god-servers (max-width:375px) {
+  .public-shell--landing #game-servers .gsv-sort svg {display:none}
+  .public-shell--landing #game-servers .gsv-tools select {padding-left:6px}
+  .public-shell--landing #game-servers .gsv-tools input {font-size:16px}
+  .public-shell--landing #game-servers .game-server-list__refresh {width:38px;font-size:0;gap:0;padding:0;min-width:0}
+  .public-shell--landing #game-servers .game-server-list__filter button {padding-inline:3px}
+}
+@container god-servers (max-width:330px) {
+  .public-shell--landing #game-servers .gsv-search svg {display:none}
+  .public-shell--landing #game-servers .gsv-tools input {padding-left:8px;font-size:14px}
+}

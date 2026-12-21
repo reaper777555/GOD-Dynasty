@@ -1,0 +1,179 @@
+.public-shell .public-page.activity-ranking {
+  width: min(780px, var(--public-frame));
+  padding-block: clamp(22px, 4vw, 48px) 40px;
+}
+
+.activity-ranking__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  margin-bottom: 18px;
+}
+
+.activity-ranking__header h1 {
+  margin: 0;
+  font-size: clamp(1.55rem, 3vw, 2.125rem);
+  font-weight: 720;
+  letter-spacing: -0.035em;
+  line-height: 1.18;
+}
+
+.activity-ranking__periods {
+  display: grid;
+  grid-auto-flow: column;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid #302a2a;
+  border-radius: 9px;
+  background: var(--charcoal);
+}
+
+.activity-ranking__periods button {
+  min-height: 36px;
+  padding-inline: 12px;
+  font-size: 0.875rem;
+  font-weight: 650;
+  color: var(--bone-muted);
+  white-space: nowrap;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+}
+
+.activity-ranking__periods button:hover { background: var(--surface-raised); }
+
+.activity-ranking__periods button[aria-pressed="true"] {
+  color: var(--bone);
+  border-color: #63313a;
+  background: #3b1b22;
+}
+
+.activity-ranking__results {
+  overflow: hidden;
+  border: 1px solid #302a2a;
+  border-radius: 12px;
+  background: var(--charcoal);
+}
+
+.activity-ranking__results .state { min-height: 110px; padding: 18px; }
+.activity-ranking__empty { margin: 0; }
+
+.activity-ranking__privacy {
+  margin: 0;
+  padding: 11px 16px;
+  color: var(--bone-muted);
+  border-bottom: 1px solid #302a2a;
+  font-size: 0.875rem;
+}
+
+.activity-ranking__privacy a { color: var(--bone); text-underline-offset: 3px; }
+
+.activity-ranking__table {
+  width: 100%;
+  min-width: 0;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.activity-ranking__table th,
+.activity-ranking__table td {
+  padding: 9px 12px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.activity-ranking__table thead th {
+  padding-block: 10px;
+  color: var(--bone-muted);
+  background: var(--surface);
+  font-weight: 600;
+  font-size: 0.8125rem;
+}
+
+.activity-ranking__table thead th:first-child { width: 76px; }
+.activity-ranking__table thead th:last-child { width: 112px; }
+.activity-ranking__table tr > :first-child { text-align: center; }
+.activity-ranking__table tr > :last-child { padding-right: 18px; text-align: right; }
+
+.activity-ranking__table tbody tr > * { border-top: 1px solid #272323; }
+
+.activity-ranking__rank {
+  display: inline-grid;
+  min-width: 29px;
+  min-height: 28px;
+  padding-inline: 3px;
+  place-items: center;
+  color: var(--bone-muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.activity-ranking__rank[data-first] {
+  color: #f5c4cb;
+  border: 1px solid #63313a;
+  border-radius: 6px;
+  background: #3b1b22;
+}
+
+.activity-ranking__profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 650;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.activity-ranking__profile--unavailable { color: var(--bone-muted); font-weight: 450; }
+
+.activity-ranking__avatar,
+.activity-ranking__profile .avatar {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.activity-ranking__avatar--empty {
+  display: grid;
+  place-items: center;
+  border: 1px solid #332d2e;
+  background: #221f20;
+}
+
+.activity-ranking__avatar--empty::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  content: "";
+  background: #817477;
+}
+
+.activity-ranking__points {
+  font-weight: 740;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 520px) {
+  .activity-ranking__header { gap: 12px; margin-bottom: 12px; }
+  .activity-ranking__periods { width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .activity-ranking__periods button { min-height: 40px; padding-inline: 3px; font-size: 0.8125rem; }
+  .activity-ranking__privacy { padding-inline: 10px; }
+  .activity-ranking__table th,
+  .activity-ranking__table td { padding-inline: 6px; }
+  .activity-ranking__table thead th:first-child { width: 54px; }
+  .activity-ranking__table thead th:last-child { width: 72px; }
+  .activity-ranking__table tr > :last-child { padding-right: 10px; }
+  .activity-ranking__profile { gap: 7px; font-size: 0.9rem; }
+  .activity-ranking__avatar,
+  .activity-ranking__profile .avatar { width: 27px; height: 27px; }
+}
+
+@media (max-width: 335px) {
+  html:has(.activity-ranking),
+  body:has(.activity-ranking) { min-width: 0; }
+}

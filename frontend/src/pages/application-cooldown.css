@@ -1,0 +1,24 @@
+.application-cooldown-dialog {
+  width: min(480px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: clamp(16px, 4vw, 28px);
+  overflow: auto;
+  border: 1px solid var(--god-line, #4e4841);
+  border-radius: var(--god-panel-radius, 6px);
+  background: var(--god-panel, var(--surface));
+  color: var(--bone);
+}
+
+.application-cooldown-dialog::backdrop {
+  background: #000b;
+}
+
+.application-cooldown-dialog__heading {
+  margin: 0 0 14px;
+}
+
+.application-cooldown-dialog__status {
+  margin: 0;
+  color: var(--bone-muted);
+}

@@ -1,0 +1,12 @@
+.tradehelper-activation__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.tradehelper-activation__code {
+  font-size: clamp(1.15rem, 5vw, 1.7rem);
+  letter-spacing: 0.08em;
+  color: var(--text, #fff9f2);
+}

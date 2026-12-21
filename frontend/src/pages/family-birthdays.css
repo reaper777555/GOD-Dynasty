@@ -1,0 +1,310 @@
+.family-birthdays {
+  --birthday-border: #38332e;
+  max-width: 72rem;
+  container: birthday-calendar / inline-size;
+}
+
+.family-birthdays .page-title { min-height: 0; margin-bottom: 1.15rem; }
+.family-birthdays .page-title h1 { margin: 0; }
+
+.family-birthdays__filters {
+  display: grid;
+  grid-template-columns: minmax(0, 18rem) auto 1fr;
+  align-items: end;
+  gap: .65rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.family-birthdays__filters label { display: grid; gap: .35rem; min-width: 0; }
+.family-birthdays__filters label span { font-size: .85rem; }
+.family-birthdays__filters input { min-width: 0; width: 100%; }
+.family-birthdays__filters p {
+  justify-self: end;
+  margin: 0 0 .65rem;
+  color: var(--bone-muted);
+  font-size: .85rem;
+}
+
+.family-birthdays [data-season="winter"] { --birthday-accent: #a7c5da; --birthday-poster: #243744; }
+.family-birthdays [data-season="spring"] { --birthday-accent: #b0c3a0; --birthday-poster: #343c28; }
+.family-birthdays [data-season="summer"] { --birthday-accent: #e3c37f; --birthday-poster: #42321f; }
+.family-birthdays [data-season="autumn"] { --birthday-accent: #dea58c; --birthday-poster: #482d23; }
+
+.family-birthdays__search-field { position: relative; min-width: 0; }
+.family-birthdays__search-button {
+  min-height: 44px;
+  padding: .5rem .9rem;
+  border: 1px solid var(--birthday-border);
+  border-radius: .4rem;
+  background: var(--surface-raised);
+  color: var(--bone);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.family-birthdays__suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 110;
+  max-height: 18rem;
+  overflow: auto;
+  margin: .25rem 0 0;
+  padding: .25rem;
+  list-style: none;
+  border: 1px solid var(--birthday-border);
+  border-radius: .45rem;
+  background: var(--surface);
+  box-shadow: 0 12px 28px #0009;
+}
+
+.family-birthdays__suggestions button {
+  width: 100%;
+  min-height: 40px;
+  padding: .4rem .6rem;
+  border: 0;
+  border-radius: .3rem;
+  background: transparent;
+  color: var(--bone);
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.family-birthdays__search-button:hover { border-color: var(--bone-muted); }
+.family-birthdays__suggestions button:hover { background: var(--surface-raised); }
+.family-birthdays__search-button:focus-visible, .family-birthdays__suggestions button:focus-visible {
+  outline: 2px solid var(--bone);
+  outline-offset: -2px;
+}
+
+.family-birthdays__season { margin-bottom: 1.8rem; scroll-margin-top: 5rem; }
+.family-birthdays__season h2 {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  margin: 0 0 .7rem;
+  color: var(--birthday-accent);
+  font-family: var(--display);
+  font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.family-birthdays__season h2::after {
+  content: "";
+  height: 1px;
+  background: var(--birthday-border);
+  flex: 1;
+}
+
+.family-birthdays__months {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+  align-items: start;
+}
+
+.family-birthdays__months:has(> :only-child) { grid-template-columns: minmax(0, 26rem); }
+
+.family-birthdays__month {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--birthday-border);
+  border-radius: .6rem;
+  background: var(--surface);
+}
+
+.family-birthdays__month[data-current] { border-color: var(--birthday-accent); }
+.family-birthdays__month-slot { min-width: 0; }
+.family-birthdays__month[data-viewer] {
+  border-color: color-mix(in srgb, var(--birthday-accent) 68%, var(--birthday-border));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--birthday-accent) 20%, transparent),
+    0 8px 24px color-mix(in srgb, var(--birthday-accent) 10%, transparent);
+}
+
+.family-birthdays__month-header {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: end;
+  min-height: clamp(7rem, 11vw, 10rem);
+  background: var(--birthday-poster);
+}
+
+.family-birthdays__month-header > img,
+.family-birthdays__month-header::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.family-birthdays__month[data-viewer] .family-birthdays__month-header::after {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--birthday-accent) 12%, transparent), transparent 44%, #080808e8);
+}
+
+.family-birthdays__month-header > img { z-index: -2; object-fit: cover; }
+.family-birthdays__month-header::after {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(180deg, #08080805 22%, #0808081a 42%, #080808e8 100%);
+}
+
+.family-birthdays__month-heading {
+  width: 100%;
+  min-height: inherit;
+  margin: 0;
+}
+
+.family-birthdays__month-toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  gap: .4rem;
+  width: 100%;
+  min-height: inherit;
+  padding: .9rem 1rem;
+  border: 0;
+  background: transparent;
+  color: var(--bone);
+  text-align: start;
+  cursor: pointer;
+}
+
+.family-birthdays__month-toggle:hover { background: #fff1; }
+.family-birthdays__month-toggle:focus-visible { outline: 2px solid var(--birthday-accent); outline-offset: -4px; }
+
+.family-birthdays__month-title {
+  font-family: var(--display);
+  font-size: clamp(1.55rem, 2.3vw, 2.2rem);
+  font-weight: 500;
+  line-height: 1.07;
+  text-shadow: 0 1px 5px #000c;
+}
+
+.family-birthdays__month-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: .84rem;
+  font-weight: 650;
+  text-shadow: 0 1px 5px #000c;
+}
+
+.family-birthdays__month-chevron {
+  width: .55rem;
+  height: .55rem;
+  margin-right: .2rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-.15rem) rotate(45deg);
+  transition: transform .25s;
+}
+
+.family-birthdays__month-toggle[aria-expanded="true"] .family-birthdays__month-chevron {
+  transform: translateY(.15rem) rotate(225deg);
+}
+
+.family-birthdays__month-dialog {
+  width: min(36rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  color: var(--bone);
+  border-color: var(--birthday-accent);
+  box-shadow: 0 24px 80px #000c;
+  animation: birthday-dialog-in .24s ease-out both;
+}
+
+.family-birthdays__month-dialog::backdrop { background: #000b; }
+.family-birthdays__month-dialog .family-birthdays__month-header { min-height: clamp(10rem, 26vh, 15rem); padding: .9rem 1rem; }
+.family-birthdays__dialog-title { margin: 0; color: var(--bone); font: 500 clamp(2rem, 5vw, 2.8rem)/1.1 var(--display); text-shadow: 0 1px 5px #000c; }
+.family-birthdays__dialog-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  min-height: 2.5rem;
+  padding: .4rem .75rem;
+  border: 1px solid #fff6;
+  border-radius: .4rem;
+  background: #111e;
+  color: var(--bone);
+  font-size: .85rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.family-birthdays__dialog-close:hover { background: #111; }
+.family-birthdays__dialog-close:focus-visible { outline: 2px solid var(--birthday-accent); outline-offset: 2px; }
+
+@keyframes birthday-dialog-in {
+  from { opacity: .4; transform: translateY(.45rem) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .family-birthdays__month-chevron { transition: none; }
+  .family-birthdays__month-dialog { animation: none; }
+}
+
+.family-birthdays__dates { margin: 0; padding: .2rem .8rem; list-style: none; }
+
+.family-birthdays__dates li {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .4rem .55rem;
+  min-height: 44px;
+  padding: .39rem .2rem;
+  border-bottom: 1px solid var(--birthday-border);
+}
+
+.family-birthdays__dates li:last-child { border-bottom: 0; }
+.family-birthdays__dates time {
+  color: var(--birthday-accent);
+  font-size: .83rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.family-birthdays__dates a { color: var(--bone); font-size: .89rem; overflow-wrap: anywhere; }
+.family-birthdays__dates a:hover { text-decoration: underline; }
+.family-birthdays__dates li[data-today] a { font-weight: 700; }
+.family-birthdays__dates span { color: var(--birthday-accent); font-size: .72rem; font-weight: 650; }
+.family-birthdays__date-labels { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+.family-birthdays__dates li:is([data-match], [data-viewer]) {
+  padding-left: .65rem;
+  border-radius: .35rem;
+  background: color-mix(in srgb, var(--birthday-accent) 23%, var(--surface));
+  box-shadow: inset 3px 0 var(--birthday-accent);
+}
+.family-birthdays__dates li[data-viewer] {
+  background: color-mix(in srgb, var(--birthday-accent) 28%, var(--surface));
+  box-shadow: inset 3px 0 var(--birthday-accent), 0 0 0 1px color-mix(in srgb, var(--birthday-accent) 40%, transparent);
+}
+.family-birthdays__dates li:is([data-match], [data-viewer]) a { font-weight: 700; }
+.family-birthdays__dates .family-birthdays__viewer-badge {
+  padding: .2rem .45rem;
+  border: 1px solid var(--birthday-accent);
+  border-radius: 999px;
+  font-size: .7rem;
+  line-height: 1;
+}
+
+.family-birthdays__empty { min-height: 50px; margin: 0; padding: .8rem 1rem; color: var(--bone-muted); font-size: .85rem; }
+
+@container birthday-calendar (max-width: 49rem) {
+  .family-birthdays__months { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@container birthday-calendar (max-width: 36rem) {
+  .family-birthdays__filters { grid-template-columns: minmax(0, 1fr) auto; }
+  .family-birthdays__filters p { grid-column: 1 / -1; justify-self: start; margin-bottom: 0; }
+  .family-birthdays__months,
+  .family-birthdays__months:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+  .family-birthdays__month-header { min-height: 8.5rem; }
+}

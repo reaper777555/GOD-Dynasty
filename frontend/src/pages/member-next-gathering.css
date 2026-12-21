@@ -1,0 +1,24 @@
+.member-next-gathering { display: grid; gap: 10px; margin: 0; overflow-wrap: anywhere; }
+.member-next-gathering h2, .member-next-gathering h3, .member-next-gathering p { margin: 0; }
+.member-next-gathering h2 { font-size: .95rem; color: var(--god-muted); }
+.member-next-gathering h3 { margin-bottom: 3px; }
+.member-next-gathering__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr));
+  gap: 10px;
+}
+.member-next-gathering__card {
+  display: grid;
+  align-content: start;
+  gap: 9px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--god-line);
+  border-radius: var(--god-control-radius);
+}
+.member-next-gathering__phase { color: var(--god-muted); font-size: .85rem; font-weight: 650; }
+.member-next-gathering__summary { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; }
+.member-next-gathering__summary time { font-weight: 700; }
+.member-next-gathering__summary p { margin-top: 4px; }
+.member-next-gathering__links, .member-next-gathering__responses { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.member-next-gathering__links .button { max-width: 100%; white-space: normal; }

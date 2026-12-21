@@ -1,0 +1,87 @@
+.god-absence-link { text-decoration:none; display:inline-flex; max-width:100%; margin-top:4px; }
+.god-absence-link:hover .god-absence { border-color:currentColor; }
+.god-absence-link:focus-visible { outline:2px solid currentColor; outline-offset:3px; border-radius:6px; }
+body .god-absence[data-kind] {
+  display:inline-flex; align-items:center; gap:5px; background:#262138; color:#d5c4ff;
+  font-size:12px; font-weight:600; line-height:1.35;
+  border:1px solid #55466d; border-radius:6px; padding:3px 7px; width:fit-content;
+  max-width:100%; white-space:normal; text-align:left; vertical-align:middle; overflow-wrap:anywhere;
+}
+body .god-absence[data-kind="afk"] { background:#312719; border-color:#655337; color:#ffda90; }
+body .god-absence[data-kind] svg { flex:none; }
+body .god-absence[data-kind] span, body .god-absence[data-kind] small { display:block; line-height:1.35; white-space:normal; }
+body .god-absence[data-kind] small { font-size:12px; font-weight:500; color:inherit; }
+.member-next-gathering__summary .god-absence { margin-block:3px; }
+.app-shell .app-content .gathering-member .gathering-member__identity {
+  display:flex; flex-wrap:wrap; align-items:center; gap:3px 7px; line-height:1.25;
+}
+.gathering-member__identity > small:first-of-type { flex-basis:100%; }
+.gathering-member .gathering-member__identity .god-absence[data-kind] {
+  margin:0; padding:2px 5px; line-height:1.2; border:0; border-radius:4px; white-space:nowrap;
+}
+.app-shell .app-content .gathering-member .gathering-marks {
+  display:grid; grid-template-columns:max-content minmax(max-content,1fr) auto;
+  align-items:center; gap:4px; max-width:225px;
+}
+.gathering-voluntary { color:#c7bddb; font-size:12px; text-align:center; white-space:nowrap; }
+.app-shell .app-content .gathering-people .gathering-member__discord button {
+  padding:0; min-width:0; width:36px; font-size:16px; white-space:nowrap; justify-content:center;
+}
+.app-shell .app-content .gathering-people .gathering-member .gathering-mark { min-width:0; padding:5px 8px; font-size:13px; }
+.app-shell .app-content .gathering-people .gathering-member .gathering-mark--clear { width:32px; padding:0; }
+.gathering-mark--clear svg { width:17px; height:17px; flex:none; }
+.gathering-mark--clear:disabled { visibility:hidden; }
+.app-shell .app-content .gathering-overview .gathering-counts {
+  display:flex; margin:6px 0 0; gap:0; align-items:center; border-top:1px solid var(--line,#30333e); padding-top:6px;
+}
+.app-shell .app-content .gathering-overview dl.gathering-counts > div {
+  display:flex; align-items:center; justify-content:center; flex:1 1 auto; gap:7px;
+  min-width:0; background:none; padding:3px 5px; border:0; border-radius:0;
+}
+.app-shell .app-content .gathering-overview .gathering-counts > div + div { border-left:1px solid var(--line,#30333e); }
+.app-shell .app-content .gathering-overview .gathering-counts dt { font-size:12px; line-height:1.2; }
+.app-shell .app-content .gathering-overview .gathering-counts dd { font-size:16px; line-height:1.2; margin:0; }
+@media (min-width:1000px) {
+  .app-shell .app-content .gathering-people.gathering-people--auto .gathering-member {
+    grid-template-columns:minmax(0,1.8fr) repeat(2,minmax(90px,1fr)) 60px;
+  }
+  .app-shell .app-content .gathering-people .gathering-member {
+    display:grid; grid-template-columns:minmax(0,1fr) 78px 80px 84px 198px 58px;
+    gap:8px; padding:6px 12px;
+  }
+  .app-shell .app-content .gathering-member > div { grid-column:auto; }
+  .app-shell .app-content .gathering-member .gathering-mobile-label { display:none; }
+  .app-shell .app-content .gathering-people .gathering-member .gathering-mark,
+  .app-shell .app-content .gathering-people .gathering-member__discord button { min-height:32px; }
+  .app-shell .app-content .gathering-filters, .app-shell .app-content .gathering-savebar,
+  .app-shell .app-content .gathering-voice-suggestions { padding-block:6px; }
+}
+@media (min-width:1250px) {
+  .app-shell .app-content .gathering-people .gathering-member {
+    grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(90px,.55fr)) 220px 65px;
+  }
+}
+@media (max-width:999px) {
+  .app-shell .app-content .gathering-people--auto .gathering-member__discord { grid-row:2; align-self:end; }
+  .app-shell .app-content .gathering-overview .gathering-counts {
+    display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:6px;
+  }
+  .app-shell .app-content .gathering-overview .gathering-counts > div:nth-child(3n+1) { border-left:0; }
+  .app-shell .app-content .gathering-member__attendance { grid-column:1/3; }
+  .app-shell .app-content .gathering-member__discord { grid-column:3/4; text-align:right; }
+  .app-shell .app-content .gathering-people .gathering-member .gathering-mark,
+  .app-shell .app-content .gathering-people .gathering-member__discord button { min-height:40px; }
+}
+@media (max-width:520px) {
+  .app-shell .app-content .gathering-overview dl.gathering-counts > div { flex-direction:column; gap:2px; padding:2px; }
+  .app-shell .app-content .gathering-people .gathering-member .gathering-mark { font-size:12px; padding-inline:5px; }
+  .app-shell .app-content .gathering-member .gathering-marks { width:max-content; }
+}
+@media (max-width:349px) {
+  .app-shell .app-content .gathering-overview .gathering-counts { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .app-shell .app-content .gathering-overview .gathering-counts > div:nth-child(odd) { border-left:0; }
+  .app-shell .app-content .gathering-overview .gathering-counts > div:nth-child(even) { border-left:1px solid var(--line,#30333e); }
+}
+.gathering-mark[hidden] {display:none!important;}
+.god-leave-warning:not([hidden]) {display:grid; gap:5px; background:#302619; color:#ffe0aa; border-left:3px solid #e8ab57; padding:10px 12px; border-radius:6px; font-size:14px; line-height:1.45;}
+.god-leave-warning[hidden]{display:none!important}

@@ -1,0 +1,159 @@
+/* Member highlights share the public landing frame. Garage and rank data,
+   filter state, disclosure controls and ordering remain owned by FamilyHome. */
+.public-shell--landing #main-content > .family-home {
+  --gh-pad: 14px;
+  width: 100%; max-width: none; margin: 0; padding: 0; gap: var(--gd-gap);
+  display: grid; grid-template-columns: minmax(0, 1.98fr) minmax(350px, 1fr);
+  align-items: start; font-family: var(--gd-face); color: var(--gd-text);
+}
+#main-content .family-home .family-home__panel {
+  border: var(--gd-hairline); border-radius: var(--gd-radius);
+  background: var(--gd-panel); min-width: 0;
+}
+#main-content .family-home .family-home__heading {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px;
+  padding: 12px var(--gh-pad) 9px; align-items: center;
+}
+#main-content .family-home .family-home__heading h2 {
+  margin: 0; color: var(--gd-text);
+  font: 740 20px/1.18 var(--gd-face); letter-spacing: -.03em;
+}
+#main-content .family-home h2::before {
+  content: ""; display: inline-block; width: 5px; height: .72em;
+  transform: skewX(-15deg); background: var(--gd-hot); margin-right: 10px;
+}
+#main-content .family-home .family-home__time {
+  margin: 4px 0 0; color: var(--gd-muted); font: 500 11.5px/1.35 var(--gd-face);
+  font-variant-numeric: tabular-nums;
+}
+#main-content .family-home .family-home__time[data-stale=true] { color: #efb478 }
+#main-content .family-home .arrow-link {
+  align-self: start; display: inline-flex; gap: 6px; min-height: 36px;
+  font: 630 13px/1.2 var(--gd-face); padding: 0; border: 0; color: var(--gd-accent);
+}
+#main-content .family-home .arrow-link svg { width: 17px }
+#main-content .family-home .family-home__search {
+  margin: 0 var(--gh-pad) 8px; padding: 0 10px;
+  color: var(--gd-muted); background: var(--gd-ink); border: 1px solid #393c44;
+  border-radius: var(--gd-slot);
+}
+#main-content .family-home .family-home__search input {
+  width: 100%; min-height: 34px; height: 34px; border: 0; padding: 0;
+  background: transparent; color: var(--gd-text); font: 500 14px/1.3 var(--gd-face);
+}
+#main-content .family-home .family-home__search input::placeholder { color: var(--gd-muted) }
+/* Keep a single focus ring around the entire search control. */
+#main-content .family-home .family-home__search input:focus {
+  outline: none; box-shadow: none;
+}
+#main-content .family-home :is(.family-home__search:focus-within,a:focus-visible,button:focus-visible) {
+  outline: 2px solid var(--gd-accent); outline-offset: 2px;
+}
+#main-content .family-home .family-home__vehicles {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px;
+  margin: 0 var(--gh-pad) 10px; padding: 0;
+}
+#main-content .family-home .family-home__vehicles li {
+  display: flex; flex-direction: column; justify-content: flex-start; gap: 3px;
+  min-height: 0; padding: 3px 4px 7px; border: 1px solid #30333b; border-radius: var(--gd-slot);
+  background: radial-gradient(ellipse at 50% 20%,#2c3039,transparent 74%),#13151a;
+  color: var(--gd-text); text-align: center;
+  font: 600 13px/1.24 var(--gd-face); letter-spacing: -.01em;
+}
+#main-content .family-home .family-home__vehicle-image {
+  background: transparent; color: var(--gd-muted); aspect-ratio: auto; width: 100%; height: 58px;
+}
+#main-content .family-home .family-home__vehicle-image img {
+  display: block; width: auto; max-width: 100%; height: 100%; min-height: 0;
+  object-fit: contain; border-radius: 5px;
+}
+#main-content .family-home .family-home__vehicle-image:has(img) { grid-template: minmax(0,1fr) / minmax(0,1fr) }
+/* The native fallback is the order inbox. Use a car silhouette for a
+   missing preview, without replacing an available model's actual photo. */
+@supports (mask-image: linear-gradient(white,white)) {
+  #main-content .family-home .family-home__vehicle-image > svg { display: none }
+  #main-content .family-home .family-home__vehicle-image:not(:has(img))::before {
+    content: ""; width: 39px; height: 24px; background: #838b9a;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 26'%3E%3Cg fill='none' stroke='black' stroke-linejoin='round' stroke-linecap='round' stroke-width='1.85'%3E%3Cpath d='M4 20v-6l3-4 3-6q1-2 4-2h14q3 0 4 2l3 6 3 4v6zM7 10h28M7 10 2 9m33 1 5-1M8 14l5 1m21-1-5 1m-12 1h8M6 20v3h5v-3m20 0v3h5v-3'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
+  }
+}
+#main-content .family-home .family-home__vehicles:has(+ .family-home__more button[aria-expanded=true]) {
+  max-height: clamp(250px,45vh,500px); overflow-y: auto;
+  scrollbar-color: var(--gd-muted) var(--gd-ink); scrollbar-width: thin;
+}
+#main-content .family-home bdi { min-width: 0; max-width: 100%; overflow-wrap: anywhere }
+#main-content .family-home .family-home__rank-labels {
+  padding: 0 var(--gh-pad); min-height: 28px; background: #14161b;
+  color: var(--gd-muted); font: 550 12px/1.35 var(--gd-face);
+}
+#main-content .family-home .family-home__ranks li {
+  padding: 5px var(--gh-pad); min-height: 34px; border-top: var(--gd-hairline);
+  font: 570 14px/1.25 var(--gd-face);
+}
+#main-content .family-home .family-home__rank-level {
+  justify-self: center; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  border-radius: 6px; min-width: 39px; padding: 4px 7px; font: 720 13px/1.15 var(--gd-face);
+  font-variant-numeric: tabular-nums; background: #282b32; color: #ecedf2;
+}
+#main-content .family-home .family-home__ranks li:first-child .family-home__rank-level {
+  background: color-mix(in srgb,var(--gd-hot) 13%,var(--gd-panel)); color: var(--gd-accent);
+}
+#main-content .family-home .family-home__more {
+  padding: 3px var(--gh-pad); border-top: var(--gd-hairline); gap: 4px 6px;
+}
+#main-content .family-home .family-home__more small {
+  color: var(--gd-muted); font: 510 12px/1.3 var(--gd-face); font-variant-numeric: tabular-nums;
+}
+#main-content .family-home .family-home__more button {
+  display: inline-flex; gap: 8px; align-items: center; min-height: 36px;
+  padding: 0 3px; border: 0; background: transparent; color: var(--gd-accent);
+  font: 640 13px/1.25 var(--gd-face);
+}
+#main-content .family-home .family-home__more button::after {
+  content: ""; width: 6px; height: 6px; border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg);
+}
+#main-content .family-home .family-home__more button[aria-expanded=true]::after {
+  transform: translateY(2px) rotate(225deg);
+}
+#main-content .family-home :is(.family-home__more button,.arrow-link):hover { color: var(--gd-text) }
+#main-content .family-home .family-home__message {
+  margin: 4px var(--gh-pad) 14px; color: var(--gd-muted); font: 500 14px/1.4 var(--gd-face);
+}
+@media (max-width: 935px) {
+  .public-shell--landing #main-content > .family-home {
+    grid-template-columns: minmax(0,1fr); --gh-pad: 12px;
+  }
+  #main-content .family-home .family-home__heading h2 { font-size: 19px }
+  #main-content .family-home .family-home__search input { font-size: 16px; height: 36px }
+  #main-content .family-home .family-home__search input::placeholder { font-size: 14px }
+  #main-content .family-home .family-home__rank-labels { display: none }
+  #main-content .family-home .family-home__ranks {
+    display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); padding: 0 var(--gh-pad) 5px;
+    column-gap: 16px;
+  }
+  #main-content .family-home .family-home__ranks li {
+    padding: 6px 0; grid-template-columns: minmax(0,1fr) auto; gap: 4px; font-size: 13px;
+  }
+  #main-content .family-home .family-home__rank-level {
+    min-width: 0; font-size: 12px; padding: 4px 6px; gap: 3px;
+  }
+  #main-content .family-home .family-home__rank-level::before {
+    content: "Ур." / ""; font: 520 11px/1.2 var(--gd-face); color: inherit;
+  }
+}
+@media (max-width: 520px) {
+  #main-content .family-home .family-home__vehicles { gap: 5px }
+  #main-content .family-home .family-home__vehicles li { font-size: 12px }
+  #main-content .family-home .family-home__vehicle-image { height: clamp(46px,13vw,56px) }
+  #main-content .family-home .family-home__heading { display: flex; flex-wrap: nowrap; gap: 5px }
+  #main-content .family-home .family-home__heading .arrow-link { white-space: nowrap; flex-shrink: 0 }
+  #main-content .family-home .family-home__time { font-size: 11px }
+}
+@media (max-width: 360px) {
+  .public-shell--landing #main-content > .family-home { --gh-pad: 9px }
+  #main-content .family-home .family-home__vehicles { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  #main-content .family-home .family-home__more small { font-size: 11px }
+  #main-content .family-home .family-home__more button { font-size: 12px }
+  #main-content .family-home .family-home__ranks { column-gap: 10px }
+}

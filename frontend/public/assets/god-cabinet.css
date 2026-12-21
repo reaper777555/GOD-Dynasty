@@ -1,0 +1,125 @@
+/* Compact GOD controls. Never target public navigation or sibling apps. */
+:is(.app-shell,.auth-gate,.operations,.staff-points-log) .gc-lockup {
+  flex:none;display:block;width:85px;height:28px;color:#faf8f6
+}
+@media (forced-colors:none) {
+ :is(.app-shell,.auth-gate,.operations,.staff-points-log) .brand > span:has(.gc-lockup) :is(strong,small) {
+   position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden
+ }
+}
+@media (forced-colors:active) {
+ :is(.app-shell,.auth-gate,.operations,.staff-points-log) .gc-lockup{display:none}
+}
+html:root .app-shell .sidebar__brand-row .brand {gap:9px}
+html:root .app-shell .sidebar__section-title{font-size:11px;text-transform:uppercase;letter-spacing:.08em;padding:8px 8px 3px;color:var(--g26-soft)}
+html:root .app-shell .sidebar__switch{
+  gap:8px;border:1px solid var(--god-line);padding:5px 8px;
+  min-height:32px;font-size:13px;border-radius:7px;margin:2px 0 5px;
+  background:linear-gradient(112deg,var(--g26-panel-raised) 55%,var(--god-accent-surface));color:var(--bone)
+}
+.app-shell .sidebar__switch>.gc-symbol{margin-left:auto}
+html:root .app-shell .sidebar__switch:hover{border-color:var(--god-accent-border);color:white}
+.app-shell .gc-symbol{display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+html:root .app-shell .app-nav .app-nav__link:has(.gc-symbol)>svg:not(.gc-symbol){display:none}
+html:root .app-shell .app-nav .app-nav__link{position:relative;font-size:13px;padding:4px 5px 4px 8px;gap:8px;min-height:30px}
+html:root .app-shell .app-nav .app-nav__link:is(.is-active,[aria-current=page]){
+  background:linear-gradient(100deg,var(--god-accent-surface),color-mix(in srgb,var(--member-accent) 6%,transparent));
+  border-color:var(--member-accent)
+}
+html:root .app-shell .app-nav .app-nav__link .gc-symbol{width:16px;height:16px;color:#9da4b2}
+html:root .app-shell .app-nav .app-nav__link:is(.is-active,[aria-current=page],:hover) .gc-symbol{color:var(--god-focus)}
+html:root .app-shell .sidebar .app-nav{gap:4px;padding-top:1px;scrollbar-width:thin}
+html:root .app-shell .sidebar .staff-nav-group[data-gc-fold]>.staff-nav-group__title,
+html:root .app-shell .sidebar .staff-nav-group[data-gc-fold=shut]>a{display:none}
+.app-shell .sidebar .gc-group{
+ display:flex;align-items:center;text-align:left;justify-content:space-between;gap:7px;flex:none;
+ border-radius:5px;border:0;min-height:26px;width:100%;margin:0;padding:4px 7px;
+ font:650 11px/1.3 var(--display);letter-spacing:.06em;text-transform:uppercase;color:#b1b8c5;
+ background:none;cursor:pointer
+}
+.app-shell .sidebar .gc-group::after{content:'';flex:1;height:1px;background:var(--god-line)}
+.app-shell .gc-group .gc-symbol{width:14px;height:14px;order:2}
+.app-shell .gc-group[aria-expanded=true] .gc-symbol{transform:rotate(90deg)}
+.app-shell .sidebar [data-gc-current] .gc-group{color:var(--god-focus)}
+.app-shell .sidebar .gc-group:hover{background:var(--g26-panel-raised);color:white}
+.app-shell .sidebar .gc-group:focus-visible{outline-offset:-2px}
+.app-shell .gc-tools{flex:none;padding:0 0 5px}
+.app-shell .gc-find,.app-shell .gc-jump,.app-shell .gc-mobile,.app-shell .gc-exit,.app-shell .gc-pin,.app-shell .gc-go{
+ display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;color:var(--bone-muted);background:none;border:0;font:560 13px/1.3 var(--display);border-radius:7px;min-height:32px
+}
+.app-shell .gc-find{width:100%;justify-content:start;padding:5px 8px;border:1px solid var(--god-line);background:var(--black);font-weight:470}
+.app-shell .gc-find kbd{font:500 12px/1 var(--display);padding:2px 5px;border:1px solid #494d58;border-radius:4px;margin-left:auto}
+.app-shell .gc-find:hover,.app-shell .gc-jump:hover,.app-shell .gc-mobile:hover{color:white;background:var(--g26-panel-raised)}
+.app-shell .gc-pins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-top:4px}
+.app-shell .gc-jump:only-child{grid-column:1/-1}
+.app-shell .gc-jump span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.app-shell .gc-jump .gc-symbol{width:14px;height:14px;flex-shrink:0}
+.app-shell .gc-pins:empty{display:none}
+.app-shell .gc-jump{min-width:0;font-size:11.5px;gap:4px;padding-inline:4px;color:var(--god-focus);background:var(--god-accent-surface)}
+.app-shell .gc-menu{
+ width:min(480px,calc(100vw - 24px));max-width:none;position:fixed;inset:clamp(22px,11vh,116px) 0 auto;
+ max-height:min(75dvh,590px);padding:0;margin-inline:auto;overflow:hidden;
+ border:1px solid #393d47;background:var(--g26-panel);color:var(--bone);border-radius:13px;
+ box-shadow:0 30px 100px #0009
+}
+.app-shell .gc-menu[open]{display:flex;flex-direction:column}
+.app-shell .gc-menu::backdrop{background:#05060ac9}
+.app-shell .gc-menu header{display:flex;align-items:center;padding:8px 12px;gap:11px;border-bottom:2px solid var(--member-accent)}
+.app-shell .gc-menu header>.gc-symbol{color:var(--god-focus);width:20px;height:20px}
+html:root .app-shell .gc-menu input[type=search]{
+ min-width:0;width:100%;flex:1;appearance:none;background:none;box-shadow:none;padding:0;border:none;outline:0;min-height:38px;
+ font:550 16px/1.25 var(--display);color:white
+}
+.app-shell .gc-menu input::placeholder{color:var(--muted)}
+.app-shell .gc-menu .gc-exit,.app-shell .gc-menu .gc-pin{width:36px;flex:none}
+.app-shell .gc-menu .gc-exit{background:var(--surface-raised)}
+.app-shell .gc-results{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:6px;min-height:0}
+.app-shell .gc-results>div{display:flex;align-items:center;gap:5px;border-radius:7px}
+.app-shell .gc-results>div:is(:hover,:focus-within),.app-shell .gc-menu:has(input:focus) .gc-results>div:first-child{background:var(--surface-raised)}
+.app-shell .gc-results .gc-go{padding:9px 10px;justify-content:flex-start;min-height:39px;font-size:14px;gap:12px;flex:1;text-align:left;color:var(--bone)}
+.app-shell .gc-go .gc-symbol{color:var(--god-focus)}
+.app-shell .gc-menu .gc-pin[aria-pressed=true] .gc-symbol{fill:currentColor;color:#f5c46e}
+.app-shell .gc-menu button:hover{color:var(--god-focus)}
+.app-shell .gc-menu footer{font:500 12px/1.4 var(--display);color:var(--bone-muted);padding:10px 15px;border-top:1px solid var(--god-line)}
+html:root .app-shell .page-title h1::before,html:root .staff-points-log .page-title h1::before{
+ content:"";display:inline-block;width:.19em;height:.72em;transform:skewX(-15deg);
+ background:var(--member-accent,#eb504f);margin:0 .4em 0 .1em
+}
+html:root .app-shell .app-content .button--primary:not(:disabled,:focus-visible){
+ clip-path:polygon(0 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%)
+}
+/* Keep the semantic h1 for assistive navigation. An empty flex row would
+   otherwise still leave an extra gap above the first panel. */
+html:root .app-shell #app-content h1[data-gc-duplicate],
+html:root .app-shell #app-content .page-title[data-gc-compact]:not(:has(p,.page-title__actions > *)),
+html:root .app-shell #app-content .page-title[data-gc-compact] > div:first-child:not(:has(p)){
+ position:absolute!important; margin:-1px!important; padding:0!important; border:0!important;
+ width:1px!important; height:1px!important; min-height:0!important; overflow:hidden!important;
+ clip-path:inset(50%)!important; white-space:nowrap!important; pointer-events:none!important
+}
+html:root .app-shell #app-content .page-title[data-gc-compact] .page-title__actions{margin-inline-start:auto}
+html:root .app-shell #app-content .page-title[data-gc-compact] p{margin-block:0}
+@media (max-width:920px) {
+ html:root.gd-ready .app-shell .app-stage .mobile-app-header[data-gc-section]:not([data-gc-section=""])::before{
+   content:attr(data-gc-section); min-width:0; text-overflow:ellipsis; overflow:hidden; white-space:nowrap
+ }
+ html:root .app-shell .mobile-app-header{display:flex;gap:7px;justify-content:start;padding:5px 9px;min-height:49px}
+ html:root .app-shell .mobile-app-header .brand{margin-inline:0 auto;gap:5px}
+ html:root .app-shell .mobile-app-header .brand > span{display:flex}
+ html:root .app-shell .mobile-app-header .brand img{width:28px;height:28px}
+ html:root .app-shell .mobile-app-header .gc-lockup{width:65px;height:23px}
+ .app-shell .gc-jump{min-height:36px;font-size:13px}
+ .app-shell .gc-mobile{width:38px;min-height:38px;order:3}
+ .app-shell .gc-mobile svg{width:20px;height:20px}
+ .app-shell .mobile-app-header .avatar{order:4}
+ html:root .app-shell .app-nav .app-nav__link,.app-shell .sidebar .gc-find{min-height:38px;font-size:14px}
+ .app-shell .sidebar .gc-group{min-height:35px;font-size:12px}
+ .app-shell .gc-find kbd{display:none}
+ .app-shell .gc-menu{inset-block-start:5dvh}
+ .app-shell .gc-menu .gc-pin{min-height:42px;width:42px}
+}
+@media(prefers-reduced-motion:no-preference) {
+ .app-shell .gc-group .gc-symbol{transition:transform .15s ease-out}
+ .app-shell .gc-menu[open]{animation:gc-enter .14s ease-out}
+ @keyframes gc-enter{from{transform:translateY(-8px);opacity:0}}
+}

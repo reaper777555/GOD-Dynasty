@@ -1,0 +1,134 @@
+.majestic-members__scroll,
+.majestic-recent-events__scroll {
+  /* Keep absolutely positioned accessible labels inside the scrollable lists. */
+  position: relative;
+  max-block-size: min(64vh, 45rem);
+  overflow: auto;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #61565a transparent;
+}
+
+.majestic-members__column-labels,
+.majestic-members .majestic-members__list--combined > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(7.6rem, .59fr) minmax(5.4rem, auto);
+  gap: 12px;
+  align-items: center;
+  padding-inline: 17px;
+}
+
+.majestic-members__column-labels {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--majestic-line);
+  background: var(--surface, #181819);
+  color: var(--bone-muted);
+  font-size: .78rem;
+}
+
+.majestic-members__list--combined > li > .majestic-members__status {
+  justify-self: end;
+  white-space: nowrap;
+}
+
+.majestic-members__profile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-inline-size: 100%;
+  min-block-size: 24px;
+  border-radius: 4px;
+  color: var(--god-focus, #f2a5ae);
+  text-decoration: none;
+}
+
+.majestic-members__profile-link svg { flex: none; transform: rotate(-45deg); }
+.majestic-members__profile-link:hover,
+.majestic-members__profile-link:focus-visible { color: #fff2f3; }
+.majestic-members__profile-link:focus-visible { outline: 2px solid var(--god-focus, #f2a5ae); outline-offset: 2px; }
+
+.majestic-members__link-action {
+  align-self: flex-start;
+  justify-self: start;
+  min-block-size: 28px;
+  padding: 2px 6px;
+  color: var(--god-focus, #f2a5ae);
+  font-size: .76rem;
+}
+
+.majestic-members__secondary {
+  padding: 0 5px;
+  border-radius: 4px;
+  background: #39282d;
+  color: #f3c0ca;
+  font-weight: 650;
+}
+
+.majestic-roster-link {
+  box-sizing: border-box;
+  width: min(92vw, 28rem);
+  max-height: min(86vh, 42rem);
+  padding: clamp(16px, 4vw, 24px);
+  border: 1px solid var(--majestic-line, #463b40);
+  border-radius: 12px;
+  background: var(--surface, #181819);
+  color: var(--bone, #f8efea);
+}
+
+.majestic-roster-link::backdrop { background: #0c090bd9; }
+.majestic-roster-link__form, .majestic-roster-link__field, .majestic-roster-link__account { display: grid; gap: 10px; }
+.majestic-roster-link__form :is(h2, p, dl, dd) { margin: 0; }
+.majestic-roster-link__field input { width: 100%; }
+.majestic-roster-link__account dt { color: var(--bone-muted, #c0b4b5); font-size: .85rem; }
+.majestic-roster-link__account dd { overflow-wrap: anywhere; }
+.majestic-roster-link__hint { color: var(--bone-muted, #c0b4b5); font-size: .87rem; }
+.majestic-roster-link__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.member-roster .majestic-members__scroll:focus-visible,
+.member-roster .majestic-recent-events__scroll:focus-visible { outline-offset: -2px; }
+
+.app-shell .app-nav__link:is([href="/roster?tab=majestic"], [href="/staff/roster"])[aria-current="page"]:focus-visible {
+  outline: 2px solid var(--god-focus, #f2a5ae);
+  outline-offset: -3px;
+}
+
+.majestic-members__joined {
+  color: var(--bone-muted);
+  font-size: .82rem;
+}
+
+.majestic-members__date-missing { color: var(--god-muted, #b7aaad); }
+.majestic-members__mobile-label { display: none; }
+
+@media (max-width: 620px) {
+  .majestic-members__scroll, .majestic-recent-events__scroll {
+    max-block-size: none;
+    overflow: visible;
+  }
+
+  .majestic-members__column-labels { display: none; }
+  .majestic-members .majestic-members__list--combined > li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-inline: 12px;
+  }
+
+  .majestic-members__list--combined > li > .majestic-members__status { grid-column: 2; grid-row: 1; }
+  .majestic-members__joined {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 7px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .majestic-members__mobile-label { display: inline; }
+  .majestic-members__desktop-label { display: none; }
+}
+.majestic-members__case {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+}

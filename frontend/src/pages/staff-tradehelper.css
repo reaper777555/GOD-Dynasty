@@ -1,0 +1,131 @@
+.tradehelper-history__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tradehelper-pilot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem 1rem;
+  padding: 0.85rem 1rem;
+}
+
+.tradehelper-pilot p {
+  margin: 0;
+}
+
+.tradehelper-history__entry {
+  padding: 0.85rem 1rem;
+  overflow-wrap: anywhere;
+}
+
+.tradehelper-history__entry + .tradehelper-history__entry {
+  border-top: 1px solid var(--line, #383331);
+}
+
+.tradehelper-history__identity {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.35rem 1rem;
+}
+
+.tradehelper-history__facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 0.55rem 1rem;
+  margin: 0.65rem 0 0;
+}
+
+.tradehelper-history__facts dt {
+  color: var(--muted, #b9afa7);
+  font-size: 0.78rem;
+}
+
+.tradehelper-history__facts dd {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+}
+
+.tradehelper-pairing-queue {
+  margin-bottom: 1rem;
+}
+
+.tradehelper-pairing-queue__head,
+.tradehelper-pairing-approve {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.55rem 1rem;
+}
+
+.tradehelper-pairing-queue__head {
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tradehelper-pairing-approve,
+.tradehelper-pairing-attach {
+  margin-top: 0.85rem;
+}
+
+.tradehelper-pairing-attach__confirm {
+  margin-top: 0.75rem;
+}
+
+.tradehelper-pairing-approve .support-field {
+  width: 8rem;
+  max-width: 100%;
+}
+
+.tradehelper-management {
+  margin-top: 0.85rem;
+}
+
+.tradehelper-management__panel {
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--line, #383331);
+  border-radius: 0.5rem;
+}
+
+.tradehelper-management__panel > * + * {
+  margin-top: 0.7rem;
+}
+
+.tradehelper-management__state,
+.tradehelper-management__actions,
+.tradehelper-management__form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.55rem 1rem;
+}
+
+.tradehelper-management__form {
+  align-items: end;
+}
+
+.tradehelper-management__form .support-field {
+  max-width: 100%;
+}
+
+.tradehelper-management__confirmation {
+  flex-basis: 100%;
+  padding: 0.6rem 0.75rem;
+  border-left: 2px solid var(--danger, #d76775);
+}
+
+.tradehelper-management__confirmation p {
+  margin: 0 0 0.45rem;
+}
+
+.tradehelper-management__confirmation label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}

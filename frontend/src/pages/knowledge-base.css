@@ -1,0 +1,101 @@
+.knowledge-workspace { max-width: 70rem; }
+
+.knowledge-workspace .page-title {
+  min-height: 0;
+  margin-bottom: 18px;
+}
+
+.knowledge-workspace .page-title h1 {
+  margin: 0;
+}
+
+.knowledge-workspace .knowledge-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 14px;
+}
+
+.knowledge-controls label {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  color: var(--bone-muted);
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.knowledge-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.knowledge-editor .knowledge-form > h2,
+.knowledge-editor .knowledge-preview > h2 {
+  margin: 0 0 4px;
+  font-family: inherit;
+  font-size: 1.125rem;
+  font-weight: 650;
+}
+
+.knowledge-editor .knowledge-form,
+.knowledge-editor .knowledge-preview {
+  padding: clamp(14px, 2vw, 20px);
+}
+
+.knowledge-editor .knowledge-form { gap: 14px; }
+
+.knowledge-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.knowledge-preview__card {
+  display: grid;
+  gap: 10px;
+  margin-top: 15px;
+  padding: 16px;
+  border-left: 4px solid var(--crimson-bright);
+  border-radius: 5px;
+  background: var(--charcoal);
+  overflow-wrap: anywhere;
+}
+
+.knowledge-preview__card h3,
+.knowledge-preview__card p {
+  margin: 0;
+}
+
+.knowledge-preview__card h3 {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.knowledge-preview__card p {
+  color: var(--bone-muted);
+  white-space: pre-wrap;
+}
+
+.knowledge-preview__card img {
+  display: block;
+  width: 100%;
+  max-height: min(300px, 32dvh);
+  object-fit: contain;
+  object-position: left center;
+  border-radius: 4px;
+}
+
+@media (max-width: 1000px) {
+  .knowledge-editor { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 660px) {
+  .knowledge-workspace .knowledge-controls { grid-template-columns: minmax(0, 1fr); }
+  .knowledge-actions .button { flex: 1 1 100%; }
+}

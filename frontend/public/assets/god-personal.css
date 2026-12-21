@@ -1,0 +1,1081 @@
+/* GOD personal pages. App navigation, support and staff tools use their own
+   bundles. All layout decisions stay inside the corresponding page. */
+html:root .app-shell .app-content {
+  & .dashboard-overview {
+    --profile-light: color-mix(in srgb, var(--god-accent-surface), var(--charcoal) 55%);
+    gap: 9px 12px;
+  }
+  & .dashboard-overview .member-profile {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    min-width: 0;
+    gap: 7px 12px;
+    padding: 11px 15px;
+    border-radius: var(--g26-radius);
+    border: 1px solid var(--god-line);
+    background:
+      linear-gradient(90deg, var(--profile-light) 0%, #17191ef5 29%, #17191e52 50%, #17191ef5 71%, var(--surface) 100%),
+      url("/community.svg") center 32% / min(46%, 490px) auto no-repeat var(--surface);
+  }
+  & .member-profile__name { min-width: 0; gap: 13px; }
+  & .member-profile__name .avatar {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    outline: 1px solid var(--member-accent);
+    outline-offset: 3px;
+  }
+  & .member-profile__name p { color: var(--bone-muted); font-size: .79rem; }
+  & .member-profile__name h1 { font-size: clamp(1.22rem, 1.8vw, 1.66rem); line-height: 1.15; }
+  & .member-identity { font-size: .83rem; }
+  & .member-identity:not(.member-identity--unlinked) {
+    display: grid;
+    grid-template-columns: minmax(0, auto) auto;
+    gap: 3px 14px;
+    max-width: min(100%, 26rem);
+  }
+  & .member-identity__id { color: var(--bone-muted); }
+  & .member-identity__id strong { color: var(--member-reward); }
+  & .member-identity__message { grid-column: 1 / -1; color: var(--bone-muted); text-align: end; }
+  & .member-identity .text-link { font-size: .8rem; }
+  & .dashboard-overview .metric-grid {
+    border: 0;
+    border-radius: 0;
+    gap: 8px;
+    background: transparent;
+  }
+  & .dashboard-overview .metric-grid .metric {
+    position: relative;
+    align-content: center;
+    padding: 8px 11px;
+    border: 1px solid var(--god-line);
+    border-radius: 9px;
+    background-color: var(--surface);
+    overflow-wrap: anywhere;
+  }
+  & .dashboard-overview .metric-grid .metric span { padding-right: 22px; font-size: .81rem; }
+  & .dashboard-overview .metric-grid .metric strong { font-size: 1.31rem; }
+  & .dashboard-overview .metric-grid .metric small { color: var(--muted); line-height: 1.2; }
+  & .dashboard-overview .metric-grid .metric:nth-child(2) {
+    background: linear-gradient(110deg, #f8be7612, transparent), var(--surface);
+    border-color: #514638;
+  }
+  & .dashboard-overview .metric::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 19px;
+    height: 19px;
+    color: var(--god-focus);
+    background: currentColor;
+    mask: var(--gd-symbol) center / contain no-repeat;
+  }
+  & .dashboard-overview .metric:nth-child(1) { --gd-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3h10v6a5 5 0 0 1-10 0V3ZM7 5H3c0 4 1 6 4 6m10-6h4q0 6-4 6M12 14v4m-5 3h10M10 18h4'/%3E%3C/svg%3E"); }
+  & .dashboard-overview .metric:nth-child(2)::before {
+    color: var(--member-reward);
+    --gd-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linejoin='round'%3E%3Cpath d='M4 7l13-4v4M3 7h17v13H3zM20 11h-5a2.5 2.5 0 0 0 0 5h5'/%3E%3C/svg%3E");
+  }
+  & .dashboard-overview .metric:nth-child(3) { --gd-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Crect x='9' y='3' width='6' height='11' rx='3'/%3E%3Cpath d='M5 10a7 7 0 0 0 14 0m-7 7v4m-3 0h6'/%3E%3C/svg%3E"); }
+  & .dashboard-overview .metric:nth-child(4) { --gd-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v11H9l-5 4v-4H3ZM7 9h10m-10 3h6'/%3E%3C/svg%3E"); }
+
+  /* Keep the same DOM order and all responses, including two concurrent calls. */
+  & .dashboard-overview .member-next-gathering {
+    padding: 8px 12px;
+    border: 1px solid var(--god-line);
+    gap: 6px;
+  }
+  & .member-next-gathering:not(:has(.member-next-gathering__cards)) {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+  & .member-next-gathering > :is(h2,p) { margin: 0; font-size: .86rem; }
+  & .member-next-gathering__card {
+    gap: 5px;
+    padding: 6px 10px;
+    background-color: var(--black);
+    border-color: transparent;
+    font-size: .84rem;
+  }
+  & .member-next-gathering__phase { color: var(--god-focus); font-size: .78rem; }
+  & .member-next-gathering__summary { gap: 6px 10px; align-items: center; }
+  & .member-next-gathering__summary > div:first-child {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 3px 13px;
+  }
+  & .member-next-gathering__summary :is(h3,p) { margin: 0; }
+  & .member-next-gathering__summary h3 { font-size: 1rem; }
+  & .member-next-gathering__responses { gap: 5px; }
+  & .member-next-gathering__responses .button[aria-pressed=true] {
+    background: var(--god-accent-surface);
+    color: var(--god-focus);
+    border-color: var(--god-accent-border);
+  }
+  & .dashboard-shortcuts a { background-color: var(--surface); }
+  & .dashboard-shortcuts a:is(:hover, :focus-visible) svg:last-child { color: var(--god-focus); }
+  & .dashboard-shortcuts a[href="/shop"] svg:first-child { color: var(--member-reward); }
+  & .dashboard-overview :is(.tradehelper-download, .dashboard-grid > .panel) {
+    padding: 10px 13px;
+    border: 1px solid var(--god-line);
+  }
+  & .dashboard-overview .tradehelper-download { gap: 8px; }
+  & .tradehelper-download > div { gap: 3px 10px; }
+  & .tradehelper-download .tradehelper-download__details { font-size: .79rem; color: var(--muted); }
+  & .tradehelper-download .text-link:hover { color: var(--bone); }
+  & .dashboard-overview .tradehelper-download[data-gp-open] {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto auto;
+    align-items: center;
+    align-content: center;
+    gap: 0 9px;
+    padding: 8px 11px;
+    background: linear-gradient(98deg,var(--profile-light),var(--surface) 48%);
+    & > div { display: contents; }
+    & h2 { grid-area: 1 / 1; font-size: .99rem; }
+    & p[data-gp-version] { grid-area: 2 / 1; font-size: .77rem; line-height: 1.3; }
+    & p:not([data-gp-version]) {
+      grid-column: 1 / -1;
+      margin-top: 6px;
+      color: var(--bone-muted);
+      text-wrap: pretty;
+    }
+    &[data-gp-open=false] p:not([data-gp-version]) { display: none; }
+    & .gp-install-info {
+      grid-area: 1 / 2 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--bone-muted);
+      padding: 6px 9px;
+      min-height: 36px;
+      cursor: pointer;
+      font: 560 .8rem/1.2 var(--display);
+    }
+    & .gp-install-info:is(:hover, :focus-visible, [aria-expanded=true]) {
+      background: var(--god-accent-surface);
+      color: var(--god-focus);
+    }
+    & .gp-install-info::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border: solid currentColor;
+      border-width: 0 1.5px 1.5px 0;
+      transform: translateY(-2px) rotate(45deg);
+    }
+    & .gp-install-info[aria-expanded=true]::after { transform: translateY(2px) rotate(225deg); }
+    & > a[download] {
+      grid-area: 1 / 3 / 3;
+      min-height: 35px;
+      padding: 6px 12px;
+      width: auto;
+      font-size: 0;
+      gap: 0;
+    }
+    & > a[download]::before {
+      content: "";
+      width: 16px;
+      height: 16px;
+      margin-right: 7px;
+      background: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4'/%3E%3C/svg%3E") center/contain no-repeat;
+    }
+    & > a[download]::after { content: "Скачать"; font-size: .85rem; }
+  }
+  & .dashboard-shortcut-block { container: gp-shortcuts / inline-size; }
+  & .dashboard-shortcuts > a:last-child:nth-child(odd) { grid-column: span 2; }
+  & .dashboard-overview .dashboard-grid > .panel:has(.raffle-mini) {
+    background:
+      linear-gradient(100deg, #28231d 0%, #191b20 51%, #191b2080 80%, #191b20df),
+      url("/community.svg") right 20% center / auto 124% no-repeat var(--surface);
+  }
+  & .dashboard-overview .raffle-mini { display: flex; flex-flow: row wrap; align-items: center; gap: 5px 12px; }
+  & .raffle-mini time { width: 100%; color: var(--bone-muted); font-size: .82rem; }
+  & .dashboard-overview .panel__header { margin-bottom: 4px; }
+  & .dashboard-overview .member-award-progress { margin: 7px 0; }
+  & .dashboard-overview .member-bonus-goal { margin: 5px 0; }
+  & .dashboard-overview .activity-spark {
+    margin-top: 6px;
+    padding: 9px 6px 4px;
+    border-top: 1px solid var(--god-line);
+  }
+  & .dashboard-overview .activity-spark .activity-spark__bar {
+    width: min(48%, 34px);
+    border-radius: 5px 5px 2px 2px;
+    background: #ffffff09;
+  }
+  & .activity-spark__bar i {
+    background: linear-gradient(var(--member-accent),var(--god-accent-border));
+    border-radius: inherit;
+  }
+  & .activity-spark > div:is(:hover, :last-child) .activity-spark__bar i {
+    background: linear-gradient(var(--god-focus),var(--member-accent));
+  }
+  & .activity-spark > div:last-child strong { color: var(--god-focus); }
+  & .member-award-progress__source:not(.member-bonus-goal) {
+    gap: 5px;
+    padding: 8px 10px;
+    border: 1px solid var(--god-line);
+  }
+  & .member-award-progress__source > div { gap: 3px 8px; flex-wrap: wrap; }
+  & .member-award-progress__source :is(small,p) { color: var(--bone-muted); }
+  & .member-award-progress__source progress { height: 6px; }
+}
+
+@container gp-shortcuts (min-width: 680px) {
+  html:root .app-shell #app-content .dashboard-shortcuts:has(> a:last-child:nth-child(6)) {
+    grid-template-columns: repeat(3, minmax(0,1fr));
+  }
+}
+@media (min-width: 761px) and (max-width: 1099px) {
+  html:root .app-shell .app-content .dashboard-overview {
+    & .metric-grid .metric span { padding-right: 14px; font-size: .77rem; text-wrap: balance; }
+    & .metric-grid .metric::before { width: 15px; right: 7px; }
+    & .dashboard-grid { grid-template-columns: minmax(0,1fr); }
+    & .dashboard-grid > .panel:has(.dashboard-activity-totals):has(.activity-spark) {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0,1fr);
+      gap: 4px 15px;
+      & > :not(.activity-spark) { grid-column: 1; }
+      & .activity-spark {
+        grid-column: 2;
+        grid-row: 1 / span 4;
+        margin: 0;
+        padding: 4px 0 4px 12px;
+        border: 0;
+        border-left: 1px solid var(--god-line);
+        align-items: center;
+        align-self: stretch;
+        gap: 3px;
+        & time { font-size: .68rem; }
+        & .activity-spark__bar { height: 120px; }
+      }
+    }
+  }
+}
+@media (min-width: 1100px) {
+  html:root .app-shell #app-content .dashboard-overview .dashboard-grid > .panel:has(.dashboard-activity-totals) {
+    gap: 3px;
+    & .dashboard-activity-totals { margin: 0 0 3px; }
+    & .dashboard-activity-totals > div { display: flex; align-items: baseline; gap: 7px; }
+    & .member-award-progress { margin: 3px 0; }
+    & .member-award-progress__source:not(.member-bonus-goal) {
+      display: grid;
+      grid-template-columns: minmax(0,1fr);
+      padding: 7px 9px;
+      gap: 5px;
+      & :is(p,progress) { margin: 0; }
+      & progress { grid-row: 2; }
+    }
+    & .activity-spark { margin-top: 3px; min-height: 101px; max-height: 142px; }
+    & .activity-spark > div { grid-template-rows: minmax(44px, 1fr) auto auto; }
+  }
+}
+@media (min-width: 1100px) and (max-height: 780px) {
+  html:root .app-shell .app-content .dashboard-overview {
+    gap: 7px 10px;
+    & .member-profile { padding-block: 8px; }
+    & .dashboard-shortcuts { gap: 5px; }
+  }
+}
+@media (max-width: 760px) {
+  html:root .app-shell .app-content .dashboard-overview {
+    & .member-profile {
+      padding: 12px 12px 6px;
+      background:
+        linear-gradient(90deg, var(--profile-light), #191b20a8 72%),
+        linear-gradient(0deg, #191b20, transparent 70%),
+        url("/community.svg") right top 24% / auto 170% no-repeat var(--surface);
+    }
+    & .member-profile__name { margin-inline: 3px; }
+    & .member-identity:not(.member-identity--unlinked) {
+      width: 100%;
+      max-width: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0 6px;
+    }
+    & .member-identity__message { text-align: start; }
+    & .metric-grid { gap: 6px; }
+    & .metric-grid .metric { padding: 8px; }
+    & .metric-grid .metric strong { font-size: 1.03rem; }
+    & .metric::before { width: 16px; height: 16px; right: 6px; top: 8px; }
+    & .metric-grid .metric span { padding-right: 15px; font-size: .76rem; }
+    & .dashboard-shortcuts a { font-size: .8rem; min-height: 40px; }
+    & .tradehelper-download[data-gp-open] {
+      gap: 0 5px;
+      padding: 7px 9px;
+      & .gp-install-info { font-size: .76rem; padding-inline: 5px; gap: 6px; min-width: 40px; min-height: 42px; }
+      @media (max-width: 369px) {
+        & .gp-install-info { font-size: 0; gap: 0; border: 1px solid var(--god-line); }
+      }
+      & > a[download] { min-height: 42px; padding-inline: 8px; }
+    }
+    & .dashboard-grid > .panel { padding: 8px 10px; }
+    & .dashboard-grid .arrow-link { min-height: 36px; }
+    & .activity-spark .activity-spark__bar { height: 58px; }
+    & .activity-spark { gap: 3px; padding-inline: 0; }
+    & .tradehelper-download .button { white-space: normal; }
+    & .raffle-mini > strong { font-size: .97rem; }
+    & .member-next-gathering__responses .button { padding: 6px; flex: 1 1 auto; }
+  }
+  html:root .app-shell .app-content :is(.dashboard-overview,.panel) .member-award-progress {
+    gap: 6px;
+    & .member-award-progress__source {
+      padding: 8px;
+      gap: 5px;
+      & :is(p,progress) { margin: 0; }
+      & :is(p,small) { font-size: .77rem; line-height: 1.33; }
+    }
+  }
+}
+@media (min-width: 370px) and (max-width: 760px) {
+  html:root .app-shell .app-content :is(.dashboard-overview,.panel) .member-award-progress {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    & .member-award-progress__source {
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      align-items: start;
+      & > div { align-items: baseline; gap: 2px 6px; }
+      & progress { grid-row: 2; }
+    }
+  }
+}
+
+/* Activity, wallet and receipts. Keep the table header available to screen
+   readers while making a narrow row readable without a horizontal pan. */
+html:root .app-shell .app-content {
+  & :is(.panel__toolbar, .page-title__actions):has(.segmented[aria-label="Выбор счёта"], .segmented[aria-label="Период активности"]) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 7px;
+    margin: 0;
+  }
+  & :is(.segmented[aria-label="Выбор счёта"], .segmented[aria-label="Период активности"], .gp-ledger-filter) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    padding: 3px;
+    background: var(--black);
+    border: 1px solid var(--god-line);
+    border-radius: 9px;
+    & button {
+      flex: 1 0 auto;
+      min-height: 34px;
+      padding: 5px 11px;
+      font: 610 .83rem/1.26 var(--display);
+      color: var(--bone-muted);
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+    }
+    & button:is([aria-selected="true"], [aria-pressed="true"]) {
+      background: var(--god-accent-surface);
+      border-color: var(--god-accent-border);
+      color: var(--bone);
+      box-shadow: none;
+    }
+    & button:hover { color: white; background: var(--surface-raised); }
+  }
+  & .gp-ledger-filter { background: transparent; padding: 0; border: 0; }
+  & .gp-ledger-filter button { font-size: .79rem; padding: 5px 9px; }
+  & .balance-pair + .panel[data-gp-filter=plus] tr:has(.amount-negative),
+  & .balance-pair + .panel[data-gp-filter=minus] tr:has(.amount-positive) { display: none; }
+
+  &:has(> .page-title .segmented[aria-label="Период активности"]) {
+    & > .page-title { min-height: 0; align-items: center; }
+    & > .metric-grid {
+      margin: 0 0 10px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-color: var(--god-line);
+    }
+    & .metric-grid .metric {
+      padding: 9px 13px;
+      border-radius: 0;
+      overflow-wrap: anywhere;
+      gap: 2px;
+    }
+    & .metric-grid .metric + .metric { border-inline-start: 1px solid var(--god-line); }
+    & .metric-grid[aria-label] .metric:last-child strong,
+    & .metric-grid:not([aria-label]) .metric:first-child strong { color: var(--member-reward); }
+    & .metric-grid:not([aria-label]) { background-color: var(--charcoal); }
+    & .metric-grid:not([aria-label]) .metric {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 3px 12px;
+      justify-content: space-between;
+    }
+    & > .panel:has(.member-award-progress) {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 0;
+      background: none;
+      border: none;
+    }
+    & .member-award-progress, & .panel > h2 { margin: 0; }
+    & .member-award-progress__source {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      background: var(--surface);
+      padding: 9px 12px;
+    }
+    & .member-award-progress__source > :is(div, progress) { grid-column: 1 / -1; }
+    & .member-award-progress__source progress { grid-row: 2; }
+    & .member-award-progress__source p { font-size: .8rem; }
+    & .member-award-progress__source p:last-child { color: var(--bone); }
+    & .notice { margin-top: 10px; font-size: .83rem; }
+  }
+  & .balance-pair { margin: 0 0 10px; gap: 10px; }
+  & .balance-pair > div {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 12px 15px;
+    gap: 3px 10px;
+    border: 1px solid var(--god-line);
+    background-color: var(--surface);
+  }
+  & .balance-pair > div strong { grid-area: 1 / 2 / span 2; font-size: 1.65rem; }
+  & .balance-pair > div span { color: var(--bone); font-weight: 640; }
+  & .balance-pair > div p { margin: 0; color: var(--bone-muted); }
+  & .balance-pair > .balance-pair__wallet {
+    background: linear-gradient(110deg, #f8be7611, transparent), var(--surface);
+    border-color: #514638;
+  }
+  & .balance-pair + .panel .table-scroll { margin-top: 10px; }
+  & .balance-pair + .panel .amount-positive { color: #87dbb2; }
+  & .balance-pair + .panel .amount-negative { color: #ff998d; }
+  & .balance-pair + .panel tr > :last-child { text-align: end; font-weight: 680; }
+  & .table-scroll:is([aria-label="Подробная активность"], [aria-label="История операций"], [aria-label="Мои бонусы"]) {
+    & table { width: 100%; }
+    & :is(td, th) { padding: 7px 10px; font-size: .85rem; }
+    & td a { color: var(--god-focus); text-underline-offset: 3px; }
+    & tbody tr:last-child td { border: 0; }
+  }
+  & .table-scroll[aria-label="Подробная активность"] {
+    & :is(td, th):not(:first-child) { text-align: right; }
+    & td:last-child strong {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-variant-numeric: tabular-nums;
+    }
+    & td:last-child strong[style*="--gp-portion"]::before {
+      content: "";
+      width: clamp(42px, 7vw, 102px);
+      height: 6px;
+      background: linear-gradient(to right, var(--member-accent) var(--gp-portion), var(--god-line) 0);
+      border-radius: 4px;
+    }
+  }
+}
+@media (max-width: 1050px) {
+  html:root .app-shell .app-content:has(> .page-title .segmented[aria-label="Период активности"]) {
+    & .member-award-progress__source { grid-template-columns: 1fr; }
+  }
+}
+@media (max-width: 760px) {
+  html:root .app-shell .app-content {
+    & .segmented:is([aria-label="Период активности"], [aria-label="Выбор счёта"]),
+    & .gp-ledger-filter {
+      width: 100%;
+      & button { min-height: 42px; padding: 4px 6px; font-size: .8rem; }
+    }
+    &:has(> .page-title .segmented[aria-label="Период активности"]) {
+      & .page-title__actions .segmented { margin: 0; }
+      & > .page-title { gap: 7px; align-items: stretch; margin-bottom: 10px; }
+      & > .page-title p { font-size: .76rem; margin-top: 2px; line-height: 1.35; }
+      & .member-award-progress { gap: 6px; }
+      & .member-award-progress__source { gap: 3px; padding: 7px; }
+      & .metric-grid { grid-template-columns: 1fr 1fr; }
+      & .metric-grid .metric { padding: 8px; }
+      & .metric-grid .metric > span { font-size: .79rem; }
+      & .metric-grid .metric strong { font-size: 1.06rem; }
+      & .metric-grid[aria-label] .metric:last-child,
+      & .metric-grid:not([aria-label]) .metric:last-child {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        grid-column: 1 / -1;
+        border-left: none;
+        border-top: 1px solid var(--god-line);
+      }
+    }
+    & .balance-pair { grid-template-columns: 1fr 1fr; gap: 6px; }
+    & .balance-pair > div { grid-template-columns: minmax(0, 1fr); align-content: start; padding: 9px; }
+    & .balance-pair > div strong { grid-area: auto; font-size: 1.17rem; overflow-wrap: anywhere; }
+    & .balance-pair > div p { font-size: .76rem; }
+    & .table-scroll:is([aria-label="Подробная активность"], [aria-label="История операций"], [aria-label="Мои бонусы"]) {
+      & table, & tbody { display: block; min-width: 0; width: 100%; }
+      & thead {
+        display: block;
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        clip-path: inset(50%);
+        overflow: hidden;
+      }
+      & tbody tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 3px 9px;
+        align-items: center;
+        padding: 9px 2px;
+        border-bottom: 1px solid var(--god-line);
+      }
+      & tbody tr:last-child { border-bottom: 0; }
+      & tbody td { border: 0; font-size: .82rem; padding: 0; overflow-wrap: anywhere; white-space: normal; }
+    }
+    & .table-scroll[aria-label="История операций"] {
+      & td:nth-child(2) { grid-area: 1 / 1; font-weight: 650; }
+      & td:nth-child(4) { grid-area: 1 / 2; }
+      & td:first-child { font-size: .76rem; color: var(--muted); }
+    }
+    & .orders-panel .table-scroll[aria-label="Мои бонусы"] {
+      & tbody tr { grid-template-columns: minmax(0, 1fr) minmax(0, .87fr); }
+      & td:last-child > div { display: flex; flex-wrap: wrap; gap: 5px; justify-content: end; }
+      & td:nth-child(3) { grid-area: 1 / 2; color: var(--member-reward); text-align: end; }
+      & td:nth-child(3)::after { content: " балл."; }
+      & td:nth-child(2) { font-size: .76rem; color: var(--muted); }
+      & td:last-child { display: flex; flex-wrap: wrap; align-items: center; justify-content: end; gap: 4px; }
+      & .button { min-height: 40px; }
+    }
+    & .table-scroll[aria-label="Подробная активность"] {
+      & tbody tr { grid-template-columns: 1fr 1fr; }
+      & td:last-child { grid-area: 1 / 2; color: var(--member-reward); }
+      & td:last-child strong::after { content: "балл."; font-weight: 500; }
+      & td:last-child strong[style*="--gp-portion"]::before { width: clamp(0px, 10vw, 56px); }
+      & td:nth-child(2), & td:nth-child(4) { text-align: start; }
+      & td:nth-child(2)::before { content: "Чат "; color: var(--muted); }
+      & td:nth-child(3)::before { content: "Голос "; color: var(--muted); }
+      & td:nth-child(4)::after { content: " сообщ."; }
+      & td:nth-child(4), & td:nth-child(5) { color: var(--muted); font-size: .78rem; }
+    }
+  }
+}
+
+/* Rewards use ticket stubs, with the current cost always aligned to the
+   action. The disabled state is still determined by the shop. */
+html:root .app-shell .app-content {
+  & .page-title .wallet-chip {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    background: #f0c3830c;
+    border: 1px solid #514638;
+    padding: 8px 13px;
+    border-radius: 10px;
+  }
+  & .wallet-chip svg { color: var(--member-reward); }
+  & .wallet-chip strong { font-size: 1.31rem; }
+  & .shop-grid { gap: 10px; margin-bottom: 12px; }
+  & .shop-grid .shop-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    padding: 0;
+    overflow: hidden;
+    gap: 0;
+    border: 1px solid var(--god-line);
+    background-color: var(--surface);
+  }
+  & .shop-item:focus-within { border-color: var(--god-focus); }
+  & .shop-item:has(.button:enabled) {
+    background: linear-gradient(150deg, #f8be7611, transparent 53%), var(--surface);
+    border-color: #514638;
+  }
+  & .shop-item > div:first-child {
+    padding: 13px 15px 10px;
+    flex: 1;
+  }
+  & .shop-item h2 { display: flex; align-items: start; gap: 8px; margin-bottom: 7px; }
+  & .shop-item h2::before {
+    content: "";
+    flex: none;
+    width: 21px;
+    height: 21px;
+    background-color: var(--member-reward);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='1.8' fill='none' stroke-linejoin='round'%3E%3Cpath d='M4 10v11h16V10m-18 0h20V6H2zM12 6v15M12 6C12 1 5 0 6 4Q6 6 12 6C12 1 19 0 18 4Q18 6 12 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  & .shop-item p { font-size: .84rem; line-height: 1.4; color: var(--bone-muted); }
+  & .shop-item .shop-item__purchase {
+    padding: 10px 14px 12px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    border-top: 1px dashed #55565c;
+    background:
+      radial-gradient(circle at top left, var(--black) 6px, transparent 7px),
+      radial-gradient(circle at top right, var(--black) 6px, transparent 7px),
+      #0001;
+  }
+  & .shop-item__purchase > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 6px;
+    width: 100%;
+  }
+  & .shop-item__purchase > div > span, & .shop-item__purchase small { color: var(--muted); font-size: .78rem; }
+  & .shop-item__purchase small + small { color: var(--bone-muted); }
+  & .shop-item__purchase .button { width: 100%; }
+  & .shop-item__purchase .button span { color: inherit; font-size: inherit; }
+  & .orders-panel .panel__header > div {
+    display: flex;
+    align-items: baseline;
+    gap: 4px 12px;
+    flex-wrap: wrap;
+  }
+  & .orders-panel .panel__header :is(h2,p) { margin: 0; }
+  & .orders-panel .panel__header p { color: var(--muted); font-size: .83rem; }
+  & .member-order-receipt {
+    max-width: 860px;
+    margin: 0;
+    gap: 12px;
+    border: 1px solid var(--god-line);
+  }
+  & .member-order-receipt .panel__header { margin: 0; }
+  & .member-order-receipt .panel__header h2 { font-size: 1.2rem; }
+  & .member-order-receipt dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 132px), 1fr));
+    gap: 9px;
+    padding: 12px 0;
+    border-block: 1px dashed #55565c;
+  }
+  & .member-order-receipt dl > div:nth-child(3) dd { color: var(--member-reward); }
+  & .member-order-receipt dt { color: var(--muted); }
+  & .member-order-receipt h3 { font: 660 .94rem/1.3 var(--display); }
+
+  /* Only the member's direct lists. Staff panels use GiveawayCard too. */
+  & > .giveaway-list {
+    display: grid;
+    gap: 9px 12px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 448px), 1fr));
+    &:has(> :nth-child(2):last-child) { grid-template-columns: minmax(0, 1fr); }
+    & > h2 {
+      margin: 0;
+      grid-column: 1 / -1;
+      font: 650 1rem/1.3 var(--display);
+      color: var(--bone-muted);
+    }
+    & .giveaway-card { padding: 13px 15px; border: 1px solid var(--god-line); }
+    & .giveaway-card--active {
+      background:
+        linear-gradient(110deg, #28231d 0%, #191b20 53%, #191b20a8 75%, #191b20fa),
+        url("/community.svg") 79% 29% / auto 165% no-repeat var(--surface);
+      border-color: #594635;
+    }
+    & .giveaway-card__heading { gap: 6px; margin-bottom: 9px; }
+    & .giveaway-card__heading h2 { margin-top: 6px; font-size: 1.12rem; }
+    & .giveaway-card__countdown { background-color: #101114df; padding: 6px 12px; }
+    & .giveaway-card__countdown strong { color: var(--member-reward); font-size: 1.15rem; }
+    & .giveaway-card__details {
+      display: grid;
+      gap: 7px 12px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 168px), 1fr));
+      padding: 9px 12px;
+      margin: 0;
+      border-radius: 8px;
+      background: #101114aa;
+    }
+    & .giveaway-card__details dt { color: var(--muted); font-size: .8rem; }
+    & .giveaway-card__details dd { font-size: .9rem; }
+    & :is(.giveaway-card__winners,.giveaway-card__actions) { margin-top: 12px; }
+    & .giveaway-card__winners ol { margin: 5px 0 0; }
+    & .giveaway-card__winners h3 { font-size: .93rem; }
+    & .giveaway-card__winners li div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 8px; }
+  }
+  & > .giveaway-list--past { margin-top: 16px; }
+}
+@media (max-width: 520px) {
+  html:root .app-shell .app-content > .giveaway-list {
+    & .giveaway-card__details { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 9px; }
+    & .giveaway-card__countdown { display: flex; align-items: center; gap: 10px; }
+    & .giveaway-card__countdown strong { font-size: 1rem; }
+    & .giveaway-card__actions .button { width: 100%; }
+  }
+}
+
+/* Season names occupy the row label, leaving room for all twelve artwork
+   previews on a laptop. Dialogs keep their own scrolling and focus handling. */
+html:root .app-shell .app-content .family-birthdays {
+  --birthday-border: var(--god-line);
+  max-width: none;
+  & .page-title { margin-bottom: 9px; }
+  & .family-birthdays__filters {
+    display: grid;
+    margin: 0 0 12px;
+    gap: 7px 10px;
+    grid-template-columns: minmax(0, 370px) auto 1fr;
+    align-items: center;
+  }
+  & .family-birthdays__filters label { display: flex; align-items: center; gap: 10px; }
+  & .family-birthdays__filters p { margin: 0; white-space: nowrap; }
+  & .family-birthdays__filters :is(input, .family-birthdays__search-button) {
+    min-height: 38px;
+    padding-block: 6px;
+  }
+  & .family-birthdays__search-button { color: white; background: var(--god-action); border-color: var(--god-action); }
+  & .family-birthdays__search-button:hover { background: var(--god-action-hover); }
+  & .family-birthdays__season {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 10px;
+    padding: 0;
+  }
+  & .family-birthdays__season h2 {
+    margin: 0;
+    font: 650 1.04rem/1.18 var(--display);
+    color: var(--birthday-accent);
+  }
+  & .family-birthdays__months { gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  & .family-birthdays__month-slot { min-height: 0; }
+  & article.family-birthdays__month { border-radius: 10px; }
+  & article.family-birthdays__month:hover { border-color: var(--birthday-accent); }
+  & article.family-birthdays__month[data-current] { border-color: var(--birthday-accent); }
+  & article.family-birthdays__month[data-current] .family-birthdays__month-toggle::before {
+    content: "Сейчас";
+    position: absolute;
+    top: 8px;
+    right: 9px;
+    background: var(--birthday-accent);
+    color: var(--black);
+    padding: 3px 7px;
+    border-radius: 5px;
+    font-size: .73rem;
+    line-height: 1.2;
+    font-weight: 700;
+  }
+  & article .family-birthdays__month-header {
+    min-height: clamp(101px, calc((100svh - 194px) / 4), 173px);
+    height: auto;
+  }
+  & article .family-birthdays__month-header::after {
+    background: linear-gradient(180deg, #07090c0d 12%, #07090c36 39%, #07090cf0 100%);
+  }
+  & .family-birthdays__month-toggle { padding: 10px 13px; gap: 3px; }
+  & .family-birthdays__month-toggle:focus-visible { outline-offset: -4px; }
+  & .family-birthdays__month-title { font-size: clamp(1.05rem, 1.47vw, 1.33rem); font-weight: 650; }
+  & .family-birthdays__month-summary { width: 100%; color: var(--bone-muted); font-weight: 580; }
+  & .family-birthdays__month-dialog { max-height: calc(100dvh - 26px); background: var(--surface); }
+  & .family-birthdays__month-dialog .family-birthdays__month-header { min-height: 108px; }
+  & .family-birthdays__dates li { padding: 8px 12px; }
+  & .family-birthdays__dialog-title { font-size: 1.33rem; }
+}
+@media (max-width: 760px) {
+  html:root .app-shell .app-content .family-birthdays {
+    & .family-birthdays__filters { grid-template-columns: minmax(0, 1fr) auto; gap: 5px; }
+    & .family-birthdays__filters p { grid-column: 1 / -1; justify-self: start; }
+    & .family-birthdays__filters :is(input, .family-birthdays__search-button) { min-height: 44px; }
+    & .family-birthdays__filters label span { position: absolute; clip-path: inset(50%); }
+    & .family-birthdays__season { display: block; margin-bottom: 12px; }
+    & .family-birthdays__season h2 { margin-bottom: 6px; font-size: .94rem; }
+    & .family-birthdays__months { gap: 5px; }
+    & article .family-birthdays__month-header { min-height: 99px; }
+    & article.family-birthdays__month[data-current] .family-birthdays__month-toggle::before { top: 5px; right: 6px; }
+    & .family-birthdays__month-toggle { padding: 7px; }
+    & .family-birthdays__month-title { font-size: clamp(.85rem, 3.65vw, 1rem); }
+    & .family-birthdays__month-summary { font-size: .74rem; }
+  }
+}
+@media (max-width: 340px) {
+  html:root .app-shell .app-content .family-birthdays .family-birthdays__month-toggle { padding: 5px; }
+}
+
+/* Auction imagery comes from the lot. Fallback icons are never represented as photos. */
+html:root .app-shell .app-content .god-auctions {
+  --auction-line: var(--god-line);
+  max-width: none;
+  & .god-auction-toolbar { gap: 6px; }
+  & .god-auction-filters { gap: 4px; }
+  & .god-auction-filters button { border-radius: 7px; padding: 6px 10px; }
+  & .god-auction-filters button[aria-pressed=true] {
+    color: var(--bone);
+    background: var(--god-accent-surface);
+    border-color: var(--god-accent-border);
+  }
+  & .god-auction-controls {
+    display: grid;
+    grid-template-columns: minmax(133px, 1fr) minmax(138px, .7fr);
+    flex: 1 1 360px;
+    gap: 6px;
+  }
+  & .god-auction-controls :is(select,input) {
+    min-width: 0;
+    width: 100%;
+    min-height: 40px;
+    padding-block: 6px;
+    font-size: .85rem;
+  }
+  & .god-auction-controls .god-auction-search input { padding-left: 35px; }
+  & .god-auction-summary { margin-block: 6px 10px; }
+  & .god-auction-cards { gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 232px), 1fr)); }
+  & .god-auction-card__button {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    border-radius: 11px;
+  }
+  & .god-auction-card__button:hover { border-color: var(--god-accent-border); }
+  & .god-auction-photo { aspect-ratio: 2.2; width: 100%; }
+  & .god-auction-photo:has(svg) { max-height: 72px; }
+  & .god-auction-card__body { flex: 1; width: 100%; gap: 2px; padding: 9px 12px 11px; grid-template-rows: auto 1fr auto; }
+  & .god-auction-card__title { font-size: .99rem; }
+  & .god-auction-card__price { gap: 3px; margin-top: 6px; padding-top: 7px; }
+  & .god-auction-card__price span { gap: 1px; }
+  & .god-auction-card__price strong { font-size: 1.1rem; }
+  & .god-auction-countdown { padding: 3px 7px; background: var(--black); border-radius: 6px; font-size: .79rem; }
+}
+html:root :is(.app-shell .god-auctions, .god-auction-dialog) .god-auction-photo {
+  background: radial-gradient(ellipse at 50% 120%, #39404b, #15171c 68%);
+  color: #a9afb9;
+}
+html:root dialog.god-auction-dialog {
+  color: #f6f5f2;
+  background: #191b20;
+  border: 1px solid #41444b;
+  border-radius: 12px;
+  font: .9rem/1.4 "Segoe UI Variable Text","Segoe UI",sans-serif;
+  & .god-auction-dialog__surface { --auction-line: #303238; }
+  & .god-auction-dialog__header h2 { font: 700 1.28rem/1.2 "Segoe UI", sans-serif; }
+  & .god-auction-bids strong { font-size: .9rem; }
+  & .god-auction-muted { color: #c7cad0; }
+  & .god-auction-dialog__close { background: #101114; border-color: #41444b; }
+  & :focus-visible { outline: 2px solid var(--god-focus, #ff9289); outline-offset: 2px; }
+}
+@media (max-width: 760px) {
+  html:root .app-shell .app-content .god-auctions {
+    & .god-auction-filters { width: 100%; }
+    & .god-auction-filters button { flex-basis: auto; min-height: 44px; flex-grow: 1; padding-inline: 8px; }
+    & .god-auction-filters button:nth-child(n+4) { flex-basis: 43%; }
+    & .god-auction-controls { grid-template-columns: 1fr; }
+    & .god-auction-controls :is(input,select) { font-size: 1rem; min-height: 44px; }
+    & .god-auction-card__button { flex-direction: row; align-items: stretch; }
+    & .god-auction-card__body { min-width: 0; }
+    & .god-auction-card__button .god-auction-photo { width: 30%; max-height: none; aspect-ratio: auto; }
+    & .god-auction-photo img { object-fit: contain; }
+  }
+}
+
+/* Device notification preferences and TradeHelper pairing. */
+html:root .app-shell .app-content > .panel.browser-notifications {
+  max-width: 930px;
+  gap: 12px;
+  border: 1px solid var(--god-line);
+  & .browser-notifications__main {
+    padding: 12px 14px;
+    border-radius: 9px;
+    background-color: var(--black);
+    gap: 10px;
+    align-items: center;
+  }
+  & .browser-notifications__main h2 { margin-bottom: 4px; }
+  & .browser-notifications__main p { max-width: 72ch; font-size: .84rem; }
+  & .browser-notifications__switch[aria-checked=true] {
+    background: var(--god-action);
+    border-color: var(--god-accent-border);
+  }
+  & fieldset {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(min(100%, 320px),1fr));
+    gap: 7px;
+    margin: 0;
+  }
+  & .browser-notifications__choice {
+    gap: 10px;
+    min-height: 44px;
+    border: 1px solid #41444b;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: .87rem;
+    line-height: 1.3;
+    cursor: pointer;
+  }
+  & .browser-notifications__choice:has(input:checked) {
+    border-color: var(--god-accent-border);
+    background-color: var(--god-accent-surface);
+  }
+  & .browser-notifications__choice input {
+    width: 18px;
+    height: 18px;
+    min-height: 0;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: var(--god-action);
+  }
+  & summary { padding-block: 9px; cursor: pointer; }
+  & .browser-notifications__devices { margin: 0; }
+  & .browser-notifications__devices li { border-top: 1px solid var(--god-line); }
+}
+html:root main.tradehelper-activation {
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  width: min(475px, calc(100% - 24px));
+  min-height: 0;
+  margin: clamp(24px, 13svh, 150px) auto;
+  padding: clamp(15px, 2vw, 22px);
+  border: 1px solid #353841;
+  border-radius: 13px;
+  background:
+    linear-gradient(150deg,#191b20 30%,#191b20eb 57%,#191b20),
+    url("/community.svg") right -15px top -28px / 220px auto no-repeat #191b20;
+  color: #f6f5f2;
+  font: .9rem/1.45 "Segoe UI Variable Text","Segoe UI",sans-serif;
+  & .brand { display: flex; align-items: center; gap: 9px; }
+  & .brand > span { display: flex; align-items: baseline; gap: 5px; }
+  & .brand strong { font: 800 1.12rem/1.2 "Segoe UI",sans-serif; }
+  & .brand small { color: #c7cad0; font-size: .86rem; }
+  & h1 { margin: 6px 0 0; font: 700 clamp(1.25rem, 3vw, 1.5rem)/1.18 "Segoe UI",sans-serif; }
+  & .notice { margin: 0; border-radius: 5px; padding: 10px 12px; font-size: .89rem; }
+  & p { margin: 0; color: #c7cad0; overflow-wrap: anywhere; }
+  & .tradehelper-activation__code {
+    display: block;
+    text-align: center;
+    font: 650 1.42rem/1.3 Consolas, monospace;
+    letter-spacing: .07em;
+    padding: 12px;
+    color: #f0c383;
+    border: 1px dashed #66513b;
+    background: #101114;
+    border-radius: 9px;
+  }
+  & .button { width: 100%; min-height: 44px; margin: 0; font-size: .88rem; border-radius: 8px; }
+}
+@media (max-width: 760px) {
+  html:root .app-shell .app-content > .panel.browser-notifications {
+    & .browser-notifications__main { align-items: start; padding: 10px; }
+    & .browser-notifications__actions button { white-space: normal; width: 100%; }
+  }
+}
+
+/* Event workspace and its staff editor share the dedicated operations shell. */
+html:root .operations .operations-main {
+  padding-block: 14px 28px;
+  & h1 { font-size: clamp(1.34rem, 2vw, 1.65rem); margin-bottom: 12px; }
+  & .operation-detail, & .operations-list { gap: 9px; }
+  & .operation-panel { padding: clamp(11px, 1vw, 14px); }
+  & .operation-link { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px; padding: 9px 11px; }
+  & .operation-link strong { font-size: .9rem; }
+  & .operation-link .status-mark { font-size: .73rem; white-space: normal; max-width: 118px; min-width: 0; }
+  & .operation-link small { grid-column: 1 / -1; color: var(--bone-muted); font-size: .77rem; }
+  & .operation-link[aria-current] {
+    background: linear-gradient(110deg, var(--god-accent-surface), var(--surface));
+    box-shadow: inset 3px 0 var(--member-accent);
+  }
+  & .operation-heading {
+    padding: 10px 12px;
+    background:
+      linear-gradient(100deg, #121317 25%, #111215a0 70%, #121317ec),
+      url("/community.svg") 79% 28% / 140px auto no-repeat var(--black);
+    border-radius: 8px;
+    margin-bottom: 11px;
+    border: 0;
+  }
+  & .operation-heading h2 { font-size: 1.17rem; margin-bottom: 3px; }
+  & .operation-heading p { font-size: .82rem; color: var(--bone-muted); }
+  & .operation-summary-grid { gap: 8px 18px; }
+  & .operation-summary-grid h3 { font-size: .95rem; }
+  & .operation-prizes li { padding: 4px 0; gap: 4px; flex-wrap: wrap; }
+  & .operation-prizes strong { font-size: .94rem; }
+  & .operation-prizes li:first-child strong { font-size: 1.03rem; }
+  & .operation-stats .metric {
+    padding: 8px 10px;
+    border-radius: 8px;
+    gap: 2px;
+    border: 1px solid var(--god-line);
+    background-color: var(--black);
+  }
+  & .operation-stats .metric span { font-size: .79rem; }
+  & .operation-stats .metric strong { font-size: 1.14rem; }
+  & .operation-panel > .status-mark { margin-top: 6px; }
+  & .operation-panel > .table-scroll { margin-top: 7px; }
+  & .operation-table thead th { background-color: var(--black); }
+  & .operation-table :is(td,th) { padding: 8px; border-color: var(--god-line); }
+  & .operation-table tbody tr:hover { background-color: var(--surface-raised); }
+  & .operation-table tbody strong { color: var(--member-reward); }
+  & .operation-actions { align-items: end; gap: 7px; }
+  & .operation-panel > .text-link + h2 { margin-top: 10px; }
+  & .operation-form { gap: 8px; }
+  & .operation-form label { gap: 3px; font-size: .85rem; }
+  & .operation-form fieldset { border-radius: 8px; border-color: var(--god-line); padding: 10px; }
+  & .operation-form fieldset legend { color: var(--bone); }
+  & .operation-form .operation-checkbox input { accent-color: var(--god-action); }
+  & .operation-form .operation-channel-options { gap: 4px 8px; }
+  & .operation-form .operation-start-now { text-align: start; color: var(--god-focus); }
+  & .operation-panel > form:has(.operation-fields) { min-width: 0; }
+  & .operation-rules { gap: 4px; padding-inline-start: 18px; color: var(--bone-muted); }
+  & .button { border-radius: 8px; white-space: normal; }
+}
+@media (min-width: 920px) {
+  html:root .operations .operations-main {
+    & .operation-form:has(.operation-prize-fields) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: end;
+    }
+    & .operation-form:has(.operation-prize-fields) > * { grid-column: 1 / -1; }
+    & .operation-form:has(.operation-prize-fields) > .operation-fields:has(input[type="number"]),
+    & .operation-form:has(.operation-prize-fields) > label:has(select) { grid-column: span 1; }
+    & .operation-panel :is(input:not([type="checkbox"], [type="radio"]), select, .button),
+    & .operations-list .button { padding: 6px 11px; min-height: 36px; font-size: .85rem; }
+    & .operation-form label.operation-checkbox { min-height: 32px; }
+  }
+}
+@media (max-width: 760px) {
+  html:root .operations .operations-main {
+    & .operation-links { gap: 6px; }
+    & .operation-panel .operation-stats { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 5px; }
+    & .operation-panel .operation-heading { flex-wrap: wrap; }
+    & .operation-link small { text-wrap: balance; }
+    & .operation-link small time { white-space: normal; }
+    & .operation-link .status-mark { overflow-wrap: normal; }
+    & .operation-panel .operation-heading time { white-space: normal; }
+    & .operation-panel .operation-actions { gap: 6px; }
+    & .operation-panel .operation-actions > * { min-width: 0; }
+    & .operation-panel .operation-actions .button { flex: 1 1 150px; }
+    & .operation-prize-fields { grid-template-columns: 1fr 1fr; }
+    & .operation-panel :is(input:not([type="checkbox"]), select, textarea) { width: 100%; }
+    & .operation-panel .operation-fields { grid-template-columns: minmax(0,1fr); gap: 6px; }
+    & .operation-panel .operation-table { display: block; min-width: 0; }
+    & .operation-table tbody { display: block; }
+    & .operation-table thead { display: block; overflow: hidden; position: absolute; clip-path: inset(50%); width: 1px; height: 1px; }
+    & .operation-table tbody tr {
+      display: grid;
+      grid-template-columns: auto 1fr 1fr;
+      gap: 6px 10px;
+      padding: 10px 0;
+      align-items: baseline;
+      border-top: 1px solid var(--god-line);
+    }
+    & .operation-table tbody :is(td,th) { border: 0; padding: 0; font-size: .8rem; }
+    & .operation-table td:first-child { color: var(--member-reward); font-weight: 720; }
+    & .operation-table th[scope="row"] { grid-column: 2 / -1; overflow-wrap: anywhere; }
+    & .operation-table td:nth-child(3)::before { content: "Войс "; color: var(--muted); }
+    & .operation-table td:nth-child(4)::before { content: "Сборы "; color: var(--muted); }
+    & .operation-table td:nth-child(5) { text-align: end; }
+    & .operation-table td:nth-child(5)::after { content: " балл."; }
+    & .operation-table td:last-child { grid-column: 1 / -1; text-align: start; }
+    & .operation-table td:last-child::before { content: "Зачёт · "; color: var(--muted); }
+  }
+}

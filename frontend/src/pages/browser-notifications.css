@@ -1,0 +1,24 @@
+.browser-notifications { max-width: 46rem; display: grid; gap: 1.1rem; }
+.browser-notifications__main { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.browser-notifications__main h2 { margin: 0 0 .4rem; }
+.browser-notifications__main p { margin: 0; color: var(--bone-muted); max-width: 50ch; }
+.browser-notifications__switch {
+  position: relative; flex: 0 0 52px; width: 52px; height: 30px;
+  border: 1px solid #6c555a; border-radius: 999px; background: #362d31;
+  padding: 0; cursor: pointer;
+}
+.browser-notifications__switch::before {
+  content: ""; position: absolute; inset: 3px auto auto 3px; width: 22px; height: 22px;
+  border-radius: 50%; background: #f4e8e9; transition: transform 120ms ease;
+}
+.browser-notifications__switch[aria-checked="true"] { background: #a4304b; border-color: #da6d88; }
+.browser-notifications__switch[aria-checked="true"]::before { transform: translateX(22px); }
+.browser-notifications__switch:disabled { opacity: .6; cursor: default; }
+.browser-notifications__actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.browser-notifications fieldset { display: grid; gap: .6rem; padding: 0; border: 0; min-width: 0; }
+.browser-notifications legend { padding: 0; margin-bottom: .65rem; font-weight: 720; }
+.browser-notifications__choice { display: flex; align-items: center; gap: .6rem; }
+.browser-notifications__choice input { accent-color: #be4662; width: 1rem; height: 1rem; }
+.browser-notifications__devices { list-style: none; padding: 0; margin: .6rem 0 0; }
+.browser-notifications__devices li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; padding: .5rem 0; }
+@media (prefers-reduced-motion: reduce) { .browser-notifications__switch::before { transition: none; } }

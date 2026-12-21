@@ -1,0 +1,8 @@
+/node_modules/
+/dist/
+/src/local-content/
+/.env*
+!/.env.example
+/.playwright-cli/
+/output/
+*.tsbuildinfo

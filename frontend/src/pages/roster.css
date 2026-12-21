@@ -1,0 +1,141 @@
+.member-roster { max-width: 66rem; }
+.member-roster .page-title { min-height: 0; margin-bottom: 18px; }
+.member-roster .page-title h1 { margin-bottom: 0; }
+
+.roster-sources {
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  max-width: 100%;
+  margin-bottom: 16px;
+  border: 1px solid #373330;
+  background: #373330;
+}
+
+.roster-sources button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 0;
+  background: var(--surface);
+  color: var(--bone-muted);
+  font-weight: 650;
+}
+
+.roster-sources button:hover { background: var(--surface-raised); }
+.roster-sources button:focus-visible { outline-offset: -4px; }
+.roster-sources button[aria-pressed="true"] {
+  background: #381e24;
+  box-shadow: inset 0 -2px 0 var(--crimson-bright);
+  color: var(--bone);
+}
+
+.roster-role-filters {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1px;
+  margin-bottom: 16px;
+  border: 1px solid #373330;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #373330;
+}
+
+.roster-role-filters button {
+  min-width: 0;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 9px 12px;
+  border: 0;
+  background: var(--surface);
+  color: var(--bone-muted);
+  font-size: 0.84rem;
+  line-height: 1.25;
+  text-align: start;
+}
+
+.roster-role-filters button:hover { background: var(--surface-raised); }
+.roster-role-filters button:focus-visible { outline-offset: -4px; }
+.roster-role-filters button[aria-pressed="true"] {
+  background: #381e24;
+  box-shadow: inset 0 -2px 0 var(--crimson-bright);
+  color: var(--bone);
+}
+.roster-role-filters strong {
+  color: var(--bone);
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.roster-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 24rem) auto;
+  justify-content: space-between;
+  align-items: end;
+  gap: 10px 14px;
+  margin-bottom: 14px;
+}
+
+.roster-filters label { min-width: 0; display: grid; gap: 4px; }
+.roster-filters label > span { color: var(--bone-muted); font-size: 0.85rem; }
+.roster-filters input { min-width: 0; width: 100%; }
+.roster-filters__count { margin: 0; align-self: end; padding-bottom: 8px; color: var(--bone-muted); font-size: 0.85rem; }
+
+.member-roster .table-scroll > .roster-table { min-width: 0; background: var(--surface); }
+.roster-table th,
+.roster-table td { padding: 9px 12px; }
+.roster-table th { background: var(--surface-raised); color: var(--bone-muted); }
+.roster-table tbody tr:last-child td { border-bottom: 0; }
+.roster-table time { white-space: nowrap; }
+.roster-table__person a { font-weight: 680; overflow-wrap: anywhere; }
+.roster-table__person a:hover { text-decoration: underline; }
+.roster-table__person small { display: block; font-size: 0.73rem; overflow-wrap: anywhere; }
+.roster-table__label { display: none; }
+
+.roster-rank {
+  display: inline-block;
+  padding: 2px 6px;
+  background: var(--surface-raised);
+  color: var(--bone-muted);
+  font-size: 0.79rem;
+  font-weight: 650;
+}
+
+.roster-rank--leader,
+.roster-rank--deputy { background: #381e24; color: #efb1ba; }
+
+@media (max-width: 680px) {
+  .roster-role-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 12px; }
+  .roster-role-filters button { min-height: 44px; padding-block: 7px; }
+  .roster-role-filters button:first-child { grid-column: 1 / -1; }
+  .roster-filters { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .roster-filters__count { padding: 0; }
+  .member-roster .table-scroll > .roster-table { display: block; background: none; }
+  .roster-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .roster-table tbody { display: grid; gap: 6px; }
+  .roster-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 6px 10px;
+    padding: 10px 12px;
+    background: var(--surface);
+  }
+  .roster-table td { min-width: 0; padding: 0; border: 0; }
+  .roster-table__rank { justify-self: end; text-align: end; }
+  .roster-table td.roster-table__date {
+    padding-top: 4px;
+    border-top: 1px solid #373330;
+    font-size: 0.81rem;
+    line-height: 1.4;
+  }
+  .roster-table__label { display: block; color: var(--bone-muted); font-size: 0.72rem; }
+}

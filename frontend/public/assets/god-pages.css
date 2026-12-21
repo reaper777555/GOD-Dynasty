@@ -1,0 +1,75 @@
+/* Compact reading controls use the family's selected accent. */
+html:root :is(.app-shell, .staff-points-log) [data-gl-rest],
+html:root .gl-pages[hidden], html:root .gl-pages [hidden] {display:none!important}
+html:root .gl-pages {
+  --gl-tone:var(--god-focus,#ff9690);
+  --gl-surface:var(--god-accent-surface,#382529);
+  --gl-line:var(--god-line,#393c46);
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:6px 10px;min-width:0;width:100%;box-sizing:border-box;
+  background:color-mix(in srgb,var(--gl-tone) 3%,#15171b);
+  border-block:1px solid var(--gl-line);border-radius:7px;
+  color:#d0d5df;font:560 12px/1.3 var(--display,system-ui);
+  font-variant-numeric:tabular-nums;scroll-margin-top:65px;
+}
+html:root .gl-pages .gl-range {white-space:nowrap;margin-right:auto}
+html:root .gl-pages .gl-paging {display:flex;align-items:center;gap:4px}
+html:root body :is(.app-shell #app-content,.staff-points-log__main) .gl-pages :is(button,input,select) {
+  display:block;position:relative;box-sizing:border-box;cursor:pointer;min-height:31px;height:31px;
+  font:inherit;line-height:1.15;letter-spacing:normal;color:inherit;
+  background-color:#101216;border:1px solid var(--gl-line);border-radius:6px;
+  padding:4px 8px;min-width:0;max-width:none;width:auto;margin:0;
+}
+html:root body :is(.app-shell #app-content,.staff-points-log__main) .gl-pages select.gl-jump{
+  appearance:auto;background-image:none;width:78px;text-align:center;padding:2px;color-scheme:dark;
+}
+html:root body :is(.app-shell #app-content,.staff-points-log__main) .gl-pages button.gl-all {
+  color:var(--gl-tone);background:var(--gl-surface);border-color:transparent;padding-inline:10px
+}
+html:root body :is(.app-shell #app-content,.staff-points-log__main) .gl-pages input.gl-query {
+  cursor:text;flex:0 1 270px;min-width:130px;color:white;font-size:13px;font-weight:450;
+}
+html:root body :is(.app-shell #app-content,.staff-points-log__main) .gl-pages :is(.gl-prev,.gl-next) {width:32px}
+html:root .gl-pages :is(.gl-prev,.gl-next)::before{
+  content:"";display:block;width:7px;height:7px;border-top:2px solid currentColor;border-right:2px solid currentColor;
+  margin:auto;transform:translateX(-1px) rotate(45deg)
+}
+html:root .gl-pages .gl-prev::before {transform:translateX(1px) rotate(-135deg)}
+html:root .gl-pages button:disabled {opacity:.4;cursor:default}
+html:root .gl-pages :is(button,select):hover:not(:disabled) {border-color:var(--gl-tone)!important;color:var(--gl-tone)!important}
+html:root .gl-pages :focus-visible {outline:2px solid var(--gl-tone);outline-offset:1px}
+html:root .gl-pages ~ .table-scroll {min-width:0}
+html:root :is(.app-shell #app-content,.operations-main) .state.gl-message {
+  display:flex;align-items:center;gap:6px 14px;min-height:0;
+  padding:12px 14px;flex-flow:row wrap;border-left:3px solid #d5ab64;text-align:left;
+  justify-content:flex-start;background:#1a1b20;border-radius:6px;color:#fff4db
+}
+html:root :is(.app-shell #app-content,.operations-main) .state.gl-message p{
+  margin:0;flex:1 1 240px;line-height:1.4;color:#c6cad4;font-size:13px
+}
+html:root #app-content .state.gl-message button{margin:0;min-height:32px;padding:5px 12px}
+html:root .app-shell #app-content :is(.tradehelper-pairing-queue,.tradehelper-history) .gl-message strong{display:none}
+@media (max-width:760px) {
+  html:root .gl-pages {gap:5px;padding:5px 6px;font-size:11.5px}
+  html:root .gl-pages .gl-paging{gap:3px}
+  html:root body :is(.app-shell #app-content,.staff-points-log__main) .gl-pages :is(button,input,select){min-height:36px}
+  html:root body :is(.app-shell #app-content,.staff-points-log__main) .gl-pages select.gl-jump{width:63px}
+  html:root body :is(.app-shell #app-content,.staff-points-log__main) .gl-pages button.gl-all{padding-inline:6px}
+  html:root body :is(.app-shell #app-content,.staff-points-log__main) .gl-pages input.gl-query{flex:1 0 100%;min-width:0}
+  html:root .app-shell #app-content .majestic-management__permissions>li {padding-block:5px;min-height:34px}
+}
+
+@media (min-width:355px) and (max-width:760px) {
+  html:root .app-shell #app-content[data-gc=audit] tr:has(.audit-detail) {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 9px;padding:8px 10px
+  }
+  html:root #app-content[data-gc=audit] td {font-size:12px;overflow-wrap:anywhere}
+  html:root #app-content[data-gc=audit] td:nth-child(2) {display:flex;align-items:baseline;gap:4px 8px;flex-wrap:wrap}
+  html:root #app-content[data-gc=audit] td:nth-child(2) small {margin:0 0 0 auto}
+}
+@media (max-width:760px) {
+  html:root .gl-pages:has(.gl-query) {padding-inline:3px}
+  html:root .gl-pages .gl-range {font-size:11px}
+  html:root .gl-pages {margin-block:3px}
+  html:root .gl-pages .gl-paging {margin-left:auto}
+}

@@ -1,0 +1,47 @@
+.member-award-progress {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 10px;
+  margin-block: 12px;
+}
+
+.member-award-progress__source {
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--bone) 12%, transparent);
+  border-radius: 6px;
+}
+
+.member-award-progress__source > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2px 8px;
+}
+
+.member-award-progress__source p,
+.member-award-progress__source small {
+  color: var(--bone-muted);
+  font-size: .85rem;
+}
+
+.member-award-progress__source p { margin: 4px 0 0; }
+.member-award-progress__source progress { display: block; width: 100%; height: 7px; margin-top: 8px; accent-color: var(--god-action, var(--crimson-bright)); }
+
+.member-bonus-goal { display: grid; align-items: center; gap: 6px; margin-block: 12px; }
+.member-bonus-goal label { font-size: .9rem; font-weight: 600; }
+.member-bonus-goal select { width: 100%; max-width: 100%; }
+.member-bonus-goal a { margin-left: 8px; text-decoration: underline; }
+
+.member-order-receipt dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 12px;
+  margin: 0 0 20px;
+}
+
+.member-order-receipt dt { color: var(--bone-muted); font-size: .85rem; }
+.member-order-receipt dd { margin: 3px 0 0; overflow-wrap: anywhere; font-weight: 600; }
+.member-order-receipt h3 { margin: 0 0 4px; }
+.member-order-receipt p { margin: 0 0 12px; }

@@ -1,0 +1,504 @@
+/* ============================================================================
+ * GOD Dynasty — Unified Obsidian Brand System (v7)
+ * 100% shared visual identity across Home, Public Pages, TradeHelper,
+ * Marketplace v5, Personal Cabinet & Admin Panel:
+ *  - Seamless full-bleed top:0 sticky header (ZERO scroll bleed gap!)
+ *  - Family Garage & Game Ranks restored cleanly on Home (without noisy timestamps)
+ *  - All game servers preserved cleanly with refined adult UI
+ *  - Full designer upgrade for TradeHelper page
+ *  - Discord Avatar HUD dropdown in header
+ * ============================================================================ */
+
+:root {
+  --god-bg: #0b0c11;
+  --god-surface: #12141c;
+  --god-surface-2: #181b25;
+  --god-surface-3: #202432;
+  --god-border: #252a3a;
+  --god-border-hi: #3d455e;
+  --god-text: #f5f2ef;
+  --god-muted: #9299b0;
+  --god-accent: #af3150;
+  --god-accent-hi: #d43b61;
+  --god-accent-soft: rgba(175, 49, 80, 0.16);
+  --god-accent-border: rgba(243, 145, 169, 0.42);
+  --god-pink: #f8a9bc;
+  --god-green: #34d399;
+  --god-blue: #60a5fa;
+  --god-amber: #f5b951;
+  --god-r-sm: 7px;
+  --god-r-md: 11px;
+  --god-r-lg: 14px;
+  --god-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --god-font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.ghud-hidden-action { display: none !important; }
+
+/* Shared Obsidian Background */
+html[data-god-refresh] .public-shell {
+  --public-frame: min(96.5vw, 116rem);
+  --gd-face: var(--god-font);
+  --gd-ink: var(--god-bg);
+  --gd-panel: var(--god-surface);
+  --gd-edge: var(--god-border);
+  --gd-muted: var(--god-muted);
+  --gd-text: var(--god-text);
+  --gd-hot: var(--god-accent-hi);
+  --gd-accent: var(--god-pink);
+  --gd-action: var(--god-accent);
+  --gd-radius: var(--god-r-md);
+  --gd-slot: var(--god-r-sm);
+  --gd-gap: 0.85rem;
+  --gd-hairline: 1px solid var(--god-border);
+
+  min-height: 100vh;
+  font-family: var(--god-font);
+  color: var(--god-text);
+  background:
+    radial-gradient(64rem 32rem at 86% -12%, rgba(175, 49, 80, 0.15), transparent 62%),
+    radial-gradient(48rem 28rem at 8% -10%, rgba(96, 165, 250, 0.05), transparent 58%),
+    var(--god-bg);
+}
+
+/* ============================================================================
+ * 1. SEAMLESS TOP:0 STICKY HEADER (ZERO gap / ZERO bleed above header!)
+ * ============================================================================ */
+html[data-god-refresh] .public-shell .public-header {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0.58rem clamp(1rem, 2.2vw, 2.4rem);
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid var(--god-border);
+  background: rgba(11, 12, 17, 0.96);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  position: sticky;
+  top: 0;
+  z-index: 90;
+}
+
+html[data-god-refresh] .public-shell .public-wordmark img {
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 7px;
+  filter: drop-shadow(0 0 10px rgba(175, 49, 80, 0.35));
+  transition: transform 0.2s var(--god-ease);
+}
+html[data-god-refresh] .public-shell .public-wordmark:hover img { transform: scale(1.06); }
+html[data-god-refresh] .public-shell .public-wordmark strong {
+  font-family: var(--god-font);
+  font-weight: 900;
+  font-style: italic;
+  font-size: 1.2rem;
+  letter-spacing: -0.025em;
+}
+html[data-god-refresh] .public-shell .public-wordmark small {
+  font-family: var(--god-font);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  color: var(--god-pink);
+}
+
+html[data-god-refresh] .public-shell .public-header .public-nav a {
+  padding: 0.44rem 0.78rem;
+  border-radius: var(--god-r-sm);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #b4bbcf;
+  border: 1px solid transparent;
+  transition: all 0.16s var(--god-ease);
+}
+html[data-god-refresh] .public-shell .public-header .public-nav__links a:is(.active, [aria-current="page"], :hover) {
+  background: var(--god-surface-2);
+  border-color: var(--god-border);
+  color: #fff;
+}
+html[data-god-refresh] .public-shell .public-header .public-nav__links a:is(.active, [aria-current="page"]) {
+  background: var(--god-accent-soft);
+  border-color: var(--god-accent-border);
+  color: #fff;
+}
+
+html[data-god-refresh] .public-shell .public-header a.public-nav__action {
+  background: linear-gradient(135deg, var(--god-accent), #8a223d);
+  border: 1px solid var(--god-accent-border);
+  color: #fff;
+  padding: 0.46rem 0.95rem;
+  border-radius: var(--god-r-sm);
+  font-size: 0.82rem;
+  font-weight: 650;
+  box-shadow: 0 4px 16px rgba(175, 49, 80, 0.3);
+  transition: transform 0.16s var(--god-ease), filter 0.16s ease;
+}
+html[data-god-refresh] .public-shell .public-header a.public-nav__action:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
+
+/* Discord Avatar Profile HUD Dropdown */
+.ghud-profile { grid-column: 4; grid-row: 1; justify-self: end; position: relative; }
+.ghud-profile-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.52rem;
+  padding: 0.22rem 0.65rem 0.22rem 0.28rem;
+  border-radius: 9px;
+  background: var(--god-surface-2);
+  border: 1px solid var(--god-border);
+  color: var(--god-text);
+  cursor: pointer;
+  transition: border-color 0.16s var(--god-ease), background 0.16s ease, box-shadow 0.16s ease;
+}
+.ghud-profile-trigger:hover,
+.ghud-profile.is-open .ghud-profile-trigger {
+  border-color: var(--god-accent-border);
+  background: var(--god-surface-3);
+  box-shadow: 0 0 16px rgba(175, 49, 80, 0.22);
+}
+.ghud-avatar-ring {
+  position: relative;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 7px;
+  padding: 1.5px;
+  background: linear-gradient(135deg, var(--god-accent-hi), var(--god-pink));
+  flex-shrink: 0;
+}
+.ghud-avatar-img { width: 100%; height: 100%; border-radius: 5.5px; object-fit: cover; display: block; }
+.ghud-online-dot {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 0.54rem;
+  height: 0.54rem;
+  border-radius: 50%;
+  background: var(--god-green);
+  border: 2px solid var(--god-surface);
+  box-shadow: 0 0 8px var(--god-green);
+}
+.ghud-profile-meta { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.15; text-align: left; }
+.ghud-profile-name { font-size: 0.8rem; font-weight: 700; max-width: 9.5rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ghud-profile-role { font-size: 0.65rem; font-weight: 700; color: var(--god-pink); }
+.ghud-caret { font-size: 0.72rem; color: var(--god-muted); transition: transform 0.18s var(--god-ease); }
+.ghud-profile.is-open .ghud-caret { transform: rotate(180deg); color: #fff; }
+
+.ghud-drop-menu {
+  position: absolute;
+  top: calc(100% + 0.45rem);
+  right: 0;
+  width: 15.5rem;
+  padding: 0.45rem;
+  border-radius: var(--god-r-md);
+  background: rgba(16, 18, 26, 0.98);
+  border: 1px solid var(--god-border-hi);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(18px);
+  display: none;
+  flex-direction: column;
+  gap: 0.18rem;
+  z-index: 120;
+}
+.ghud-profile.is-open .ghud-drop-menu { display: flex; animation: godDrop 0.16s var(--god-ease); }
+.ghud-drop-head { display: flex; align-items: center; gap: 0.6rem; padding: 0.45rem 0.5rem 0.55rem; margin-bottom: 0.15rem; border-bottom: 1px solid var(--god-border); }
+.ghud-drop-av { width: 2.3rem; height: 2.3rem; border-radius: 7px; object-fit: cover; border: 1px solid var(--god-border-hi); }
+.ghud-drop-name { font-size: 0.84rem; font-weight: 700; color: #fff; }
+.ghud-drop-sub { font-size: 0.7rem; color: var(--god-muted); margin-top: 0.1rem; }
+.ghud-drop-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0.48rem 0.62rem;
+  border-radius: var(--god-r-sm);
+  border: 0;
+  background: transparent;
+  color: #d6dbee;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, transform 0.14s var(--god-ease);
+}
+.ghud-drop-item:hover { background: var(--god-accent-soft); color: #fff; transform: translateX(3px); }
+.ghud-drop-item.is-danger { color: #fca5a5; }
+.ghud-drop-item.is-danger:hover { background: rgba(239, 68, 68, 0.16); color: #fecaca; }
+.ghud-drop-sep { height: 1px; background: var(--god-border); margin: 0.2rem 0; }
+
+@keyframes godDrop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ============================================================================
+ * 2. HOME PAGE — UNIFIED OBSIDIAN LAYOUT (Matches Marketplace v5 1:1!)
+ * ============================================================================ */
+html[data-god-refresh] .public-shell--landing #main-content {
+  width: var(--public-frame);
+  max-width: none;
+  margin: 0 auto;
+  padding: 0.85rem 0 2.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(22rem, 1fr);
+  gap: 0.85rem;
+  align-content: start;
+}
+
+/* Hero Banner */
+html[data-god-refresh] .public-shell #main-content .landing-intro .landing-intro__card {
+  border-radius: var(--god-r-lg);
+  border: 1px solid var(--god-border);
+  background:
+    radial-gradient(36rem 20rem at 88% 18%, rgba(175, 49, 80, 0.24), transparent 68%),
+    linear-gradient(135deg, #131520 0%, #0d0f16 100%);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
+  min-height: clamp(15.5rem, 20vw, 19rem);
+  padding: clamp(1.3rem, 2.2vw, 2.1rem) clamp(1.5rem, 2.5vw, 2.4rem);
+  transition: border-color 0.2s var(--god-ease);
+}
+html[data-god-refresh] .public-shell #main-content .landing-intro .landing-intro__card:hover {
+  border-color: var(--god-accent-border);
+}
+html[data-god-refresh] #main-content .landing-intro .landing-intro__copy > p {
+  font-family: var(--god-font);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #e2e6f2;
+  padding: 0.3rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(24, 27, 37, 0.86);
+  border: 1px solid var(--god-border);
+}
+html[data-god-refresh] #main-content .landing-intro__actions { gap: 0.55rem; }
+html[data-god-refresh] #main-content .landing-intro__actions a[href="/marketplace"] {
+  display: inline-flex;
+  background: var(--god-surface-2);
+  border: 1px solid var(--god-accent-border);
+  color: #fde8ee;
+}
+html[data-god-refresh] #main-content .landing-intro__actions a.button {
+  border-radius: var(--god-r-sm);
+  padding: 0.62rem 1.1rem;
+  min-height: 2.55rem;
+  background: var(--god-surface-2);
+  border: 1px solid var(--god-border-hi);
+  font-family: var(--god-font);
+  font-size: 0.84rem;
+  font-weight: 650;
+  color: var(--god-text);
+  transition: transform 0.16s var(--god-ease), background 0.16s ease, border-color 0.16s ease, box-shadow 0.18s ease;
+}
+html[data-god-refresh] #main-content .landing-intro__actions a.button:hover {
+  transform: translateY(-2px);
+  border-color: var(--god-accent-border);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.36);
+  filter: none;
+}
+html[data-god-refresh] #main-content .landing-intro__actions a.button--primary {
+  background: linear-gradient(135deg, var(--god-accent), #8a223d);
+  border-color: var(--god-accent-border);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(175, 49, 80, 0.36);
+}
+html[data-god-refresh] #main-content .landing-intro__actions a.button--primary:hover {
+  background: linear-gradient(135deg, var(--god-accent-hi), #9f2948);
+  box-shadow: 0 10px 28px rgba(175, 49, 80, 0.5);
+}
+
+/* News Panel */
+html[data-god-refresh] .public-shell--landing #main-content > .latest-news.public-section {
+  border-radius: var(--god-r-lg);
+  border: 1px solid var(--god-border);
+  background: var(--god-surface);
+  padding: 0.9rem 1.05rem 0.55rem;
+}
+html[data-god-refresh] #main-content .latest-news .latest-news__heading h2 {
+  font-family: var(--god-font);
+  font-size: 1.02rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+}
+html[data-god-refresh] #main-content .latest-news .latest-news__heading h2::before {
+  content: "";
+  width: 0.25rem;
+  height: 0.95rem;
+  border-radius: 999px;
+  background: var(--god-accent);
+  display: inline-block;
+}
+html[data-god-refresh] #main-content .latest-news .news-preview-list article {
+  padding: 0.52rem 0.45rem;
+  border-radius: var(--god-r-sm);
+  transition: background 0.16s var(--god-ease), transform 0.16s var(--god-ease);
+}
+html[data-god-refresh] #main-content .latest-news .news-preview-list article:hover {
+  background: var(--god-surface-2);
+  transform: translateX(3px);
+}
+
+/* Family Garage & Game Ranks — RESTORED & STYLED CLEANLY ON HOME */
+html[data-god-refresh] .public-shell--landing #main-content > .family-home {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(26rem, 1fr));
+  gap: 0.85rem;
+  align-items: start;
+}
+html[data-god-refresh] #main-content .family-home .family-home__panel {
+  border-radius: var(--god-r-lg);
+  border: 1px solid var(--god-border);
+  background: var(--god-surface);
+  transition: border-color 0.2s var(--god-ease), transform 0.2s var(--god-ease);
+}
+html[data-god-refresh] #main-content .family-home .family-home__panel:hover {
+  border-color: var(--god-border-hi);
+}
+/* Hide only the noisy "проверено ..." timestamp clutter */
+html[data-god-refresh] #main-content .family-home .family-home__time {
+  display: none;
+}
+html[data-god-refresh] #main-content .family-home .family-home__heading h2 {
+  font-family: var(--god-font);
+  font-size: 1.02rem;
+  font-weight: 800;
+}
+html[data-god-refresh] #main-content .family-home .family-home__search {
+  background: var(--god-bg);
+  border-color: var(--god-border);
+  border-radius: var(--god-r-sm);
+}
+
+/* Server Monitor Strip & Directory — All Projects Clean & Refined */
+html[data-god-refresh] .public-shell--landing #main-content .landing-intro :is(.server-status, .game-monitor) {
+  border-radius: var(--god-r-md);
+  border: 1px solid var(--god-border);
+  background: linear-gradient(108deg, rgba(175, 49, 80, 0.12) 0%, var(--god-surface) 40%);
+  padding: 0.7rem 1rem;
+}
+html[data-god-refresh] #main-content .landing-intro .server-status .health-dot {
+  background: var(--god-green);
+  box-shadow: 0 0 8px var(--god-green);
+}
+
+html[data-god-refresh] .public-shell--landing > #main-content > #game-servers.game-server-list {
+  --gsv-panel: var(--god-surface);
+  --gsv-edge: var(--god-border);
+  --gsv-muted: var(--god-muted);
+  --gsv-hot: var(--god-accent);
+  --gsv-light: var(--god-pink);
+  --gsv-well: var(--god-bg);
+  padding: 0.9rem 1rem 1rem;
+  border-radius: var(--god-r-lg);
+  border: 1px solid var(--god-border);
+  background: var(--god-surface);
+}
+html[data-god-refresh] .public-shell--landing #game-servers .game-server-list__header h2 {
+  font-family: var(--god-font);
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+html[data-god-refresh] .public-shell--landing #game-servers .game-server-list__filter {
+  background: var(--god-bg);
+  border: 1px solid var(--god-border);
+  border-radius: var(--god-r-sm);
+  padding: 0.2rem;
+}
+html[data-god-refresh] .public-shell--landing #game-servers .game-server-list__filter button[aria-pressed="true"] {
+  background: var(--god-accent);
+  color: #fff;
+}
+html[data-god-refresh] .public-shell--landing #game-servers .game-server-list__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr));
+  gap: 0.48rem;
+}
+html[data-god-refresh] .public-shell--landing #game-servers .game-server-card {
+  padding: 0.56rem 0.65rem;
+  border-radius: 9px;
+  background: var(--god-bg);
+  border: 1px solid var(--god-border);
+  transition: transform 0.16s var(--god-ease), border-color 0.16s ease, background 0.16s ease;
+}
+html[data-god-refresh] .public-shell--landing #game-servers .game-server-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--god-border-hi);
+  background: var(--god-surface-2);
+}
+html[data-god-refresh] .public-shell--landing #game-servers .game-server-card[data-gsv-family] {
+  border-left: 3px solid var(--god-accent);
+  border-color: var(--god-accent-border);
+  background: linear-gradient(110deg, rgba(175, 49, 80, 0.14), var(--god-bg) 58%);
+}
+html[data-god-refresh] .public-shell--landing #game-servers .game-server-card__count b {
+  font-family: var(--god-font);
+  color: var(--god-green);
+}
+
+/* ============================================================================
+ * 3. TRADEHELPER PUBLIC & ACTIVATION PAGES — UNIFIED GOD OBSIDIAN REDESIGN
+ * ============================================================================ */
+html[data-god-refresh] .public-shell--tradehelper-entry #main-content,
+html[data-god-refresh] .public-shell #main-content:has(.tradehelper-public__download, .tradehelper-activation) {
+  width: min(96vw, 86rem);
+  max-width: none;
+  margin: 0 auto;
+  padding: 1.2rem 0 3rem;
+}
+
+html[data-god-refresh] :is(.tradehelper-public__download, .tradehelper-public__steps, .tradehelper-public__author, .tradehelper-download, .tradehelper-activation) {
+  border-radius: var(--god-r-lg);
+  background:
+    radial-gradient(30rem 14rem at 92% 0%, rgba(175, 49, 80, 0.14), transparent 68%),
+    var(--god-surface);
+  border: 1px solid var(--god-border);
+  padding: 1.15rem 1.3rem;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.34);
+  transition: border-color 0.2s var(--god-ease), transform 0.2s var(--god-ease);
+}
+html[data-god-refresh] :is(.tradehelper-public__download, .tradehelper-download):hover {
+  border-color: var(--god-accent-border);
+}
+html[data-god-refresh] .tradehelper-activation__code {
+  border-radius: var(--god-r-md);
+  background: var(--god-bg);
+  border: 1px solid var(--god-accent-border);
+  padding: 0.85rem 1.1rem;
+  font-family: var(--god-font);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--god-pink);
+  box-shadow: inset 0 0 24px rgba(175, 49, 80, 0.12);
+}
+html[data-god-refresh] .tradehelper-public__steps li {
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--god-r-sm);
+  background: var(--god-bg);
+  border: 1px solid var(--god-border);
+  margin-bottom: 0.45rem;
+}
+
+/* ============================================================================
+ * 4. PUBLIC FOOTER & OTHER PUBLIC PAGES (Rating, News, Rules)
+ * ============================================================================ */
+html[data-god-refresh] .public-shell > #main-content {
+  width: var(--public-frame);
+  max-width: none;
+  margin-inline: auto;
+  padding-top: 0.85rem;
+}
+html[data-god-refresh] .public-shell--landing #main-content .public-footer,
+html[data-god-refresh] .public-shell .public-footer {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--god-r-md);
+  border: 1px solid var(--god-border);
+  background: var(--god-surface);
+  color: var(--god-muted);
+  font-size: 0.78rem;
+}
+
+@media (max-width: 1020px) {
+  html[data-god-refresh] .public-shell--landing #main-content { grid-template-columns: 1fr; }
+  html[data-god-refresh] .public-shell--landing #main-content > .latest-news.public-section { grid-area: auto; }
+}
